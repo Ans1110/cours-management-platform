@@ -171,8 +171,7 @@ func (s *server) remove(c *gin.Context, m any) {
 	c.Status(http.StatusNoContent)
 }
 
-// setDates changes when a course runs, which is what its progress is computed from. With
-// wholeTerm every Tunghai course the user has in the same term gets the same dates.
+// setDates changes when one course runs, which is what its progress is computed from.
 func (s *server) setDates(c *gin.Context) {
 	m, ok := owned[model.Course](s, c, "Course")
 	if !ok {
@@ -181,29 +180,16 @@ func (s *server) setDates(c *gin.Context) {
 	var in struct {
 		StartDate model.Date `json:"startDate"`
 		EndDate   model.Date `json:"endDate"`
-		WholeTerm bool       `json:"wholeTerm"`
 	}
 	if !bind(c, &in) || !checkDates(c, in.StartDate, in.EndDate) {
 		return
 	}
 	m.StartDate, m.EndDate = in.StartDate, in.EndDate
-	q := s.db.WithContext(c.Request.Context()).Model(&model.Course{}).Where("user_id = ?", m.UserID)
-	if in.WholeTerm && m.CatalogID != nil {
-		q = q.Where("catalog_id IN (?)", s.sameTerm(*m.CatalogID))
-	} else {
-		q = q.Where("id = ?", m.ID)
-	}
-	if err := q.Updates(map[string]any{"start_date": in.StartDate, "end_date": in.EndDate}).Error; err != nil {
+	if err := s.db.WithContext(c.Request.Context()).Model(m).Select("start_date", "end_date").Updates(m).Error; err != nil {
 		internal(c, err)
 		return
 	}
 	s.sendCourse(c, m)
-}
-
-// sameTerm selects the ids of all catalog courses offered in the same term as the given one.
-func (s *server) sameTerm(catalogID int64) *gorm.DB {
-	return s.db.Model(&model.CatalogCourse{}).Select("id").Where(
-		"(term_year, term_no) = (SELECT term_year, term_no FROM catalog_courses WHERE id = ?)", catalogID)
 }
 
 func (s *server) setMeetings(c *gin.Context) {

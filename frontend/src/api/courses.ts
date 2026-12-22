@@ -7,7 +7,7 @@ export const coursesApi = {
   create: (data: CourseInput) => apiClient.post<Course>("/courses", data),
   update: (id: number, data: CourseInput) => apiClient.put<Course>(`/courses/${id}`, data),
   delete: (id: number) => apiClient.delete<void>(`/courses/${id}`),
-  setDates: (id: number, dates: { startDate: string; endDate: string; wholeTerm: boolean }) =>
+  setDates: (id: number, dates: { startDate: string; endDate: string }) =>
     apiClient.put<Course>(`/courses/${id}/dates`, dates),
   setMeetings: (id: number, meetings: Meeting[]) =>
     apiClient.put<Course>(`/courses/${id}/meetings`, { meetings }),

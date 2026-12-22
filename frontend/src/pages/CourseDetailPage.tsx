@@ -72,7 +72,7 @@ export default function CourseDetailPage() {
           </Section>
         </div>
         <aside className="space-y-6 rounded-xl border bg-card p-5">
-          <CourseProgress key={`${course.startDate}/${course.endDate}`} course={course} />
+          <CourseProgress key={`${course.id}/${course.startDate}/${course.endDate}`} course={course} />
           {course.catalog ? (
             <CatalogInfo course={course.catalog} />
           ) : (

@@ -263,15 +263,6 @@ func (s *server) addCatalogCourse(c *gin.Context) {
 			UserID: m.UserID, CatalogID: &item.ID, Code: item.Code, Title: item.Name, Category: item.DeptName,
 			Teacher: item.Teachers, Credits: item.Credits,
 		}
-		// Courses of one term run at the same time, so take over the dates most of them have.
-		var peer model.Course
-		err := tx.Model(&peer).Select("start_date, end_date").Where("user_id = ? AND catalog_id IN (?) AND start_date IS NOT NULL AND end_date IS NOT NULL",
-			m.UserID, s.sameTerm(item.ID)).
-			Group("start_date, end_date").Order("COUNT(*) DESC, MIN(updated_at)").Limit(1).Find(&peer).Error
-		if err != nil {
-			return err
-		}
-		course.StartDate, course.EndDate = peer.StartDate, peer.EndDate
 		// The same catalog course is shared by all of a user's plans.
 		if err := tx.Where("user_id = ? AND catalog_id = ?", m.UserID, item.ID).
 			Attrs(course).FirstOrCreate(&course).Error; err != nil {

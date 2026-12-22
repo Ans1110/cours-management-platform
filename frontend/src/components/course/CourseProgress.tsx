@@ -5,7 +5,6 @@ import { DatePicker } from "@/components/ui/date-picker";
 import { Field } from "@/components/ui/input";
 import { useSetCourseDates } from "@/hooks";
 import { STATUS_LABEL, courseProgress, courseStatus, daysUntil, formatDay } from "@/lib/course";
-import { termLabel } from "@/lib/timetable";
 import type { Course } from "@/types";
 
 /** How far a course has come, computed from its dates. Only the dates can be edited. */
@@ -48,17 +47,13 @@ function DatesForm({ course, onCancel }: { course: Course; onCancel?: () => void
   const save = useSetCourseDates();
   const [startDate, setStart] = useState(course.startDate ?? "");
   const [endDate, setEnd] = useState(course.endDate ?? "");
-  const [wholeTerm, setWholeTerm] = useState(true);
   const wrong = !!startDate && !!endDate && endDate < startDate;
   return (
     <form
       className="mt-3 space-y-3"
       onSubmit={(e) => {
         e.preventDefault();
-        save.mutate(
-          { id: course.id, startDate, endDate, wholeTerm: wholeTerm && !!course.catalog },
-          { onSuccess: onCancel }
-        );
+        save.mutate({ id: course.id, startDate, endDate }, { onSuccess: onCancel });
       }}
     >
       {!onCancel && (
@@ -70,17 +65,6 @@ function DatesForm({ course, onCancel }: { course: Course; onCancel?: () => void
       <Field label="Ends" error={wrong ? "End date must not be before the start date" : undefined}>
         <DatePicker value={endDate} onChange={setEnd} min={startDate} />
       </Field>
-      {course.catalog && (
-        <label className="flex items-start gap-2 text-sm">
-          <input
-            type="checkbox"
-            checked={wholeTerm}
-            onChange={(e) => setWholeTerm(e.target.checked)}
-            className="mt-0.5 size-4 shrink-0 accent-primary"
-          />
-          Use for all my {termLabel(course.catalog.term)} courses
-        </label>
-      )}
       <div className="flex gap-2">
         <Button type="submit" size="sm" disabled={!startDate || !endDate || wrong || save.isPending}>
           Save dates

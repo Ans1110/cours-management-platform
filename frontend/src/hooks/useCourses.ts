@@ -36,7 +36,7 @@ export const useUpdateCourse = () =>
 
 export const useSetCourseDates = () =>
   useCourseMutation(
-    ({ id, ...dates }: { id: number; startDate: string; endDate: string; wholeTerm: boolean }) =>
+    ({ id, ...dates }: { id: number; startDate: string; endDate: string }) =>
       coursesApi.setDates(id, dates)
   );
 

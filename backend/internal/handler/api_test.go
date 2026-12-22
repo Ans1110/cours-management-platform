@@ -13,6 +13,7 @@ import (
 	"net/http/httptest"
 	"net/url"
 	"os"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -389,47 +390,39 @@ func TestDepartmentPath(t *testing.T) {
 	}
 }
 
-func TestTermDates(t *testing.T) {
+func TestCourseDates(t *testing.T) {
 	t.Parallel()
 	e := newEnv(t)
 	u, other := e.signUp("a@example.com"), e.signUp("b@example.com")
 	_, ids := u.search("")
-	add := func(u *user, plan int64, code string) (p curriculumView) {
-		u.do("POST", fmt.Sprintf("/curriculums/%d/catalog", plan), gin.H{"catalogId": ids[code], "force": true}, 200, &p)
-		return p
-	}
-	var p, q curriculumView
+	var p curriculumView
 	u.do("POST", "/curriculums", gin.H{"title": "P"}, 200, &p)
-	other.do("POST", "/curriculums", gin.H{"title": "Q"}, 200, &q)
-	add(u, p.ID, "0001")
-	p = add(u, p.ID, "0002")
-	add(other, q.ID, "0001")
-	var own courseView
-	u.do("POST", "/courses", gin.H{"title": "Own"}, 200, &own)
-
-	first := fmt.Sprintf("/courses/%d/dates", p.Courses[0].ID)
-	other.do("PUT", first, gin.H{"startDate": "2026-09-14", "endDate": "2027-01-15"}, 404, nil)
-	u.do("PUT", first, gin.H{"startDate": "2026-09-14", "endDate": "2027-01-15", "wholeTerm": true}, 200, nil)
-	second := fmt.Sprintf("/courses/%d/dates", p.Courses[1].ID)
-	u.do("PUT", second, gin.H{"startDate": "2026-09-14", "endDate": "2026-12-01"}, 200, nil) // an exception
-	p = add(u, p.ID, "0003")                                                                 // added later, takes over the dates of the term, not of the exception
-	u.do("PUT", second, gin.H{"startDate": "2026-09-14", "endDate": "2027-01-15"}, 200, nil)
-	u.do("GET", fmt.Sprintf("/curriculums/%d", p.ID), nil, 200, &p)
-	for _, c := range p.Courses {
-		if c.StartDate != "2026-09-14" || c.EndDate != "2027-01-15" {
-			t.Errorf("%s: dates %q to %q", c.Code, c.StartDate, c.EndDate)
+	add := func(code string) {
+		u.do("POST", fmt.Sprintf("/curriculums/%d/catalog", p.ID), gin.H{"catalogId": ids[code], "force": true}, 200, &p)
+	}
+	dates := func() (out []string) {
+		u.do("GET", fmt.Sprintf("/curriculums/%d", p.ID), nil, 200, &p)
+		for _, c := range p.Courses {
+			out = append(out, string(c.StartDate)+"/"+string(c.EndDate))
 		}
+		return
 	}
-	u.do("GET", fmt.Sprintf("/courses/%d", own.ID), nil, 200, &own)
-	other.do("GET", fmt.Sprintf("/curriculums/%d", q.ID), nil, 200, &q)
-	if own.StartDate != "" || q.Courses[0].StartDate != "" {
-		t.Error("dates leaked to an own course or to another user")
+	add("0001")
+	add("0002")
+	first := fmt.Sprintf("/courses/%d/dates", p.Courses[0].ID)
+	second := fmt.Sprintf("/courses/%d/dates", p.Courses[1].ID)
+	other.do("PUT", first, gin.H{"startDate": "2026-09-14", "endDate": "2027-01-15"}, 404, nil)
+
+	// Every course has its own dates, even within one term; a new course starts without any.
+	u.do("PUT", first, gin.H{"startDate": "2026-09-14", "endDate": "2027-01-15", "wholeTerm": true}, 200, nil)
+	add("0003")
+	if got := dates(); !slices.Equal(got, []string{"2026-09-14/2027-01-15", "/", "/"}) {
+		t.Errorf("after setting the first: %q", got)
 	}
-	// Without wholeTerm only one course changes, and dates can be cleared.
+	u.do("PUT", second, gin.H{"startDate": "2026-12-01", "endDate": "2026-12-31"}, 200, nil)
 	u.do("PUT", first, gin.H{"startDate": "", "endDate": ""}, 200, nil)
-	u.do("GET", fmt.Sprintf("/curriculums/%d", p.ID), nil, 200, &p)
-	if p.Courses[0].StartDate != "" || p.Courses[1].StartDate == "" {
-		t.Errorf("clearing one course: %q, %q", p.Courses[0].StartDate, p.Courses[1].StartDate)
+	if got := dates(); !slices.Equal(got, []string{"/", "2026-12-01/2026-12-31", "/"}) {
+		t.Errorf("after setting the second and clearing the first: %q", got)
 	}
 	// Dates alone do not keep an abandoned catalog course.
 	id := p.Courses[1].ID
