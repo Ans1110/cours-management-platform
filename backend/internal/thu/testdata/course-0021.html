@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-bs-theme="light">
+<head>
+	<meta charset="utf-8">
+	<title>東海課程-中國文學系中文：文學思辨與敘事素養(劉淑貞老師1151-0021) </title>
+	<meta name="description" content="本學期的課程以敘事文學為主要內容，從明清小說的概論開始，探討「小說」作為一種近代文體，它的古典與現代意義為何。乃至近現代小說，以魯迅、沈從文、蕭紅等人，探索民初現代小說的複雜樣貌，以及古典中國和現代西方的交匯影響。台灣近現代小說部分，則從戰後開始，閱讀白先勇、王文興、七等生等人的作品。課程並融入AI教學。同學需觀摩AI課程教學影片，搭配上課內容，繳交相關作業。">
+	<meta name="author" content="東海大學">
+<meta property="og:image" content="http://course.service.thu.edu.tw/fbog.jpg" /><meta property="og:title" content="東海課程-中國文學系中文：文學思辨與敘事素養(劉淑貞老師1151-0021) " /><meta property="og:description" content="本學期的課程以敘事文學為主要內容，從明清小說的概論開始，探討「小說」作為一種近代文體，它的古典與現代意義為何。乃至近現代小說，以魯迅、沈從文、蕭紅等人，探索民初現代小說的複雜樣貌，以及古典中國和現代西方的交匯影響。台灣近現代小說部分，則從戰後開始，閱讀白先勇、王文興、七等生等人的作品。課程並融入AI教學。同學需觀摩AI課程教學影片，搭配上課內容，繳交相關作業。" /><meta property="og:image:height" content="200" /><meta property="og:image:width" content="200" /><meta property="og:url" content="https://course.thu.edu.tw/view/115/1/0021/" />	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+	<!-- Tabler CSS -->
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.4.0/dist/css/tabler.min.css">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.31.0/dist/tabler-icons.min.css">
+	<!-- DataTables CSS -->
+	<link rel="stylesheet" href="https://cdn.datatables.net/2.2.2/css/dataTables.bootstrap5.min.css">
+	<link rel="stylesheet" href="/stylesheets/style.css">
+	<!-- Institutional theme layer: tokens, ink scale, component fixes. Loads last. -->
+	<link rel="stylesheet" href="/stylesheets/theme-course.css">
+
+	<!-- JS -->
+	<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+	<!-- DataTables JS — must load BEFORE inline scripts in $content -->
+	<script src="https://cdn.datatables.net/2.2.2/js/dataTables.min.js"></script>
+	<script src="https://cdn.datatables.net/2.2.2/js/dataTables.bootstrap5.min.js"></script>
+	<script type="text/javascript" src="/js/jquery.easing.1.3.js"></script>
+	<script type="text/javascript" src="/js/common.js"></script>
+	<script type="text/javascript" src="/js/sim-schedule.js"></script>
+
+	<link rel="shortcut icon" href="/images/favicon.png">
+	<style>
+	/* Link colour comes from the identity token, so both themes stay legible. */
+	a:not(.badge):not(.btn), a:visited:not(.badge):not(.btn), a:hover:not(.badge):not(.btn)  { color: var(--course-primary) }
+	/* === Text on a filled surface ===
+	   Measured per fill rather than pinned to white. The identity status fills
+	   are deep on a light ground and pale on the dark one, so their text flips
+	   with the theme; brightfills take the dark ink in both. */
+	.badge { color: var(--course-ink) !important; }
+	.badge.bg-primary, .badge.bg-success, .badge.bg-danger,
+	.badge.bg-info { color: var(--course-on-status) !important; }
+	.badge.bg-warning { color: var(--course-on-bright) !important; }
+	.badge.bg-azure, .badge.bg-lime, .badge.bg-cyan, .badge.bg-orange { color: var(--course-on-bright) !important; }
+	/* bg-secondary is a mid fill on the light ground and a light one on the dark
+	   ground, so it takes the same flipping ink as the status fills. */
+	.badge.bg-secondary { color: var(--course-on-status) !important; }
+	.badge.bg-pink, .badge.bg-red, .badge.bg-purple, .badge.bg-dark { color: #fff !important; }
+	/* Dark mode: -lt / light badges are tinted surfaces, so they take the ink. */
+	[data-bs-theme="dark"] .badge[class*="-lt"], [data-bs-theme="dark"] .badge.bg-light { color: var(--course-ink) !important; }
+	/* Buttons: let Tabler handle btn colours, override the visited state and the
+	   fill's text colour so a themed fill never keeps a white label. */
+	.btn:visited { color: var(--course-on-status) !important; }
+	.btn-primary, .btn-primary:visited, .btn-primary:hover { color: var(--course-on-status) !important; }
+	.btn-success, .btn-success:visited { color: var(--course-on-status) !important; }
+	.btn-danger, .btn-danger:visited { color: var(--course-on-status) !important; }
+	.btn-info, .btn-info:visited { color: var(--course-on-status) !important; }
+	.btn-warning, .btn-warning:visited { color: var(--course-on-bright) !important; }
+	.btn-outline-primary:visited { color: var(--course-primary) !important; }
+	/* Text utilities: the warning fill is too light to serve as ink, so its text
+	   role reads from the ink value while the fill stays a warning amber. */
+	.text-warning { color: var(--course-warn-text) !important; }
+	.text-info { color: var(--course-info) !important; }
+	/* Legacy coloured buttons are all pale fills — they take the dark ink. */
+	.button_green, .button_blue, .button_purple, .button_pink, .button_rose, .button_orange { color: var(--course-on-bright) !important; }
+	/* Tabler compact nav overrides */
+	.navbar-brand img { height: 28px; }
+	/* Second nav header: hide the bar when collapse is closed on mobile */
+	#nav-menu-header { border-bottom: none; box-shadow: none; min-height: 0; }
+	#nav-menu-header:not(:has(.collapse.show)):not(:has(.collapsing)) { padding: 0; }
+	@media (max-width: 767.98px) {
+		#nav-menu-header { padding: 0; margin: 0; }
+		#nav-menu-header .container-xl { padding: 0; }
+		#navbar-menu.show { padding: .5rem 0; border-bottom: 1px solid var(--tblr-border-color); }
+	}
+	body { font-family: var(--course-font); }
+	/* Font size scale: PHP sets zoom via cookie, JS toggles via inline style */
+	#navbar-menu .nav-link { padding: .375rem .75rem; font-size: var(--course-fs-base); }
+	[data-bs-theme="dark"] .navbar-brand img { filter: brightness(0) invert(1); }
+	[data-bs-theme="dark"] .page_heading h1 { color: var(--course-ink) !important; }
+	.deptlist .btn { font-size: var(--course-fs-xs); padding: .25rem .5rem; }
+	.b .currcode { font-size:14pt; }
+	/* DataTables + Tabler integration */
+	div.dt-search { margin-bottom: 0; }
+	.dt-search input { width: 15rem !important; }
+	.dt-length select { width: auto !important; }
+	.dt-paging .dt-paging-button { border-radius: 4px; margin: 0 2px; }
+	/* Mobile: filter bar wraps naturally, search input full width */
+	@media (max-width: 575.98px) {
+		.dt-search input { width: 100% !important; }
+		#course-filter-bar { font-size: .8125rem; }
+		#course-filter-bar .btn-sm { padding: .125rem .5rem; font-size: .75rem; }
+	}
+	/* DataTables: never let colgroup lock column widths */
+	#course-table colgroup { display: none !important; }
+	/* Mobile: table-to-card layout for course table */
+	@media only screen and (max-width: 800px) {
+		#course-table table,
+		#course-table thead,
+		#course-table tbody,
+		#course-table th,
+		#course-table td,
+		#course-table tr {
+			display: block !important;
+		}
+		/* In card mode: show ALL cells, override d-none */
+		#course-table td,
+		#course-table th,
+		#course-table .cell-credits,
+		#course-table .cell-time,
+		#course-table .cell-people,
+		#course-table .cell-memo {
+			display: block !important;
+		}
+		/* Kill DataTables colgroup fixed widths in card mode */
+		#course-table colgroup col { width: auto !important; }
+		#course-table thead tr {
+			position: absolute;
+			top: -9999px;
+			left: -9999px;
+		}
+		#course-table tr { border: 1px solid var(--tblr-border-color); margin-bottom: .75rem; border-radius: var(--tblr-border-radius, .25rem); box-shadow: 0 1px 2px rgba(0,0,0,.05); background: var(--tblr-bg-surface, #fff); }
+		#course-table td {
+			border: none;
+			border-bottom: 1px solid var(--tblr-border-color);
+			position: relative;
+			padding: 4px 6px 4px 40%;
+			white-space: normal;
+			text-align: left;
+			font-size: .8125rem;
+		}
+		#course-table td:first-child {
+			padding-top: .5rem;
+			font-weight: 600;
+		}
+		#course-table td:last-child { border-bottom: none; padding-bottom: .5rem; }
+		#course-table td:before {
+			position: absolute;
+			top: 4px;
+			left: 6px;
+			width: 38%;
+			padding-right: 8px;
+			white-space: nowrap;
+			text-align: left;
+			font-weight: bold;
+			color: var(--tblr-muted);
+			content: attr(data-title);
+			font-size: .75rem;
+		}
+		[data-bs-theme="dark"] #course-table tr { border-color: var(--course-line); }
+		[data-bs-theme="dark"] #course-table td { border-bottom-color: var(--course-line); }
+	}
+	/* Mobile: add horizontal padding so content doesn't touch screen edges */
+	@media (max-width: 575.98px) {
+		.page-wrapper { padding-left: 12px; padding-right: 12px; }
+		/* Legacy Skeleton grid: force full width on mobile */
+		.row .four.columns, .row .six.columns, .row .eight.columns,
+		.row .tweleve.columns, .row .three.columns, .row .five.columns,
+		.row .seven.columns, .row .two.columns, .row .one-third.column,
+		.row .one-thirds.column, .row .column.one-fourth {
+			width: 100% !important;
+			float: none !important;
+			margin-left: 0 !important;
+		}
+		.sidebar { margin-top: 0 !important; padding-bottom: 12px !important; }
+	}
+	/* button_hilite → match Tabler btn-primary */
+	.button_hilite, a.button_hilite {
+		background-color: var(--tblr-primary) !important;
+		color: var(--tblr-primary-fg) !important;
+		border: var(--tblr-border-width) solid var(--tblr-primary) !important;
+		border-radius: var(--tblr-border-radius) !important;
+		padding: 6px 16px !important;
+		font-size: .8125rem !important;
+		font-weight: 500 !important;
+		line-height: 1.5 !important;
+		display: inline-block !important;
+		text-decoration: none !important;
+		transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s !important;
+	}
+	.button_hilite:hover, a:hover.button_hilite {
+		background-color: var(--tblr-primary-dark) !important;
+		border-color: var(--tblr-primary-dark) !important;
+		color: var(--tblr-primary-fg) !important;
+		text-decoration: none !important;
+	}
+	/* Dark mode: navbar search input */
+	[data-bs-theme="dark"] .navbar .form-control {
+		background-color: var(--course-surface-2) !important;
+		border-color: var(--course-line) !important;
+		color: var(--course-ink) !important;
+	}
+	[data-bs-theme="dark"] .navbar .form-control::placeholder {
+		color: var(--course-ink-mute) !important;
+	}
+	/* Hero, enrolment row and their dark variants live in theme-course.css. */
+	/* Quick-info icon cards */
+	#course-hero + .row .card { transition: box-shadow .15s, border-color .15s; }
+	#course-hero + .row .card:hover { border-color: var(--course-line-strong); box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+	/* Accordion tweaks for course details */
+	#courseDetailsAccordion .accordion-button { font-weight: 600; font-size: var(--course-fs-md); }
+	#courseDetailsAccordion .accordion-button:disabled { opacity: 1; }
+	#courseDetailsAccordion .accordion-button::after { display: none; }
+	#courseDetailsAccordion .accordion-button:not(.collapsed) { background: var(--course-surface); color: var(--course-ink); }
+	#courseDetailsAccordion .accordion-body { font-size: var(--course-fs-md); line-height: 1.7; }
+	[data-bs-theme="dark"] #courseDetailsAccordion .accordion-button:not(.collapsed),
+	[data-bs-theme="dark"] #courseDetailsAccordion .accordion-item { background: var(--course-surface); border-color: var(--course-line); }
+
+	/* ── view-dept: Sidebar mobile ── */
+	.dept-sidebar-mobile { display: none; position: fixed; inset: 0; z-index: 1045; pointer-events: none; }
+	.dept-sidebar-mobile.show { display: block; pointer-events: auto; }
+	.dept-sidebar-mobile-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,.4); opacity: 0; transition: opacity .3s; }
+	.dept-sidebar-mobile.show .dept-sidebar-mobile-backdrop { opacity: 1; }
+	.dept-sidebar-mobile-panel { position: absolute; top: 0; left: 0; bottom: 0; width: 80vw; max-width: 320px; background: var(--tblr-bg-surface, #fff); border-right: 1px solid var(--tblr-border-color); transform: translateX(-100%); transition: transform .3s ease; overflow-y: auto; }
+	.dept-sidebar-mobile.show .dept-sidebar-mobile-panel { transform: translateX(0); }
+	.dept-sidebar-mobile-scroll { overflow-y: auto; }
+	body.dept-sidebar-open { overflow: hidden; }
+	/* Mobile: < 768px — hide sidebar col, show toggle, content full width */
+	@media (max-width: 767.98px) {
+		#deptSidebarCol { display: none !important; }
+		#deptSidebarToggle { display: block !important; }
+		.dept-row > .col-lg-9 { flex: 0 0 100% !important; max-width: 100% !important; }
+	}
+	/* Desktop: >= 768px — show sidebar col, hide toggle */
+	@media (min-width: 768px) {
+		#deptSidebarToggle { display: none !important; }
+		.dept-sidebar-mobile { display: none !important; }
+	}
+	/* ── view-dept: Sidebar navigation ── */
+	#dept-sidebar { border-radius: var(--tblr-border-radius-lg, .5rem); }
+	#dept-sidebar.sticky-top { top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; }
+	#dept-sidebar .card-body + .card-body { border-top: 1px solid var(--tblr-border-color); }
+	.dept-nav .list-group-item { border: none; border-radius: 0 !important; padding: .5rem .75rem; font-size: .8125rem; font-weight: 500; color: var(--tblr-body-color); transition: background-color .15s, color .15s; }
+	.dept-nav .list-group-item:hover { background: var(--tblr-active-bg); }
+	.dept-nav .list-group-item.active { background: var(--tblr-primary); color: var(--course-on-status) !important; border: none; }
+	.dept-nav .list-group-item.active .text-muted { color: var(--course-on-status) !important; opacity: .78; }
+	.dept-nav .list-group-item.active i { color: var(--course-on-status); }
+	.dept-nav-icon { width: 1.5rem; height: 1.5rem; display: flex; align-items: center; justify-content: center; border-radius: 4px; background: var(--tblr-gray-100); color: var(--tblr-secondary); font-size: .8125rem; flex-shrink: 0; transition: background-color .15s, color .15s; }
+	.dept-nav-icon-active { background: var(--course-on-status); color: var(--tblr-primary); }
+	[data-bs-theme="dark"] .dept-nav-icon { background: rgba(255,255,255,.08); color: var(--tblr-secondary-color); }
+	[data-bs-theme="dark"] .dept-nav .list-group-item.active { background: var(--tblr-primary); }
+	/* ── view-dept: Department card grid ── */
+	.dept-card { text-decoration: none; border: 1px solid var(--tblr-border-color); transition: border-color .15s, box-shadow .15s; }
+	.dept-card:hover { border-color: var(--tblr-primary); box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+	.dept-card .card-body { color: var(--tblr-body-color); }
+	.dept-card-icon { width: 2.25rem; height: 2.25rem; display: flex; align-items: center; justify-content: center; border-radius: var(--tblr-border-radius, .25rem); background: var(--tblr-primary); color: var(--course-on-status); font-size: 1rem; flex-shrink: 0; }
+	[data-bs-theme="dark"] .dept-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,.3); }
+
+	/* ── view-dept: Heading area ── */
+	#dept-heading { line-height: 1.2; }
+		</style>
+</head>
+<body class="layout-navbar-sticky">
+  <div class="page">
+
+	<!-- Top navbar: logo + search + user -->
+	<header class="navbar navbar-expand-md sticky-top d-print-none">
+	  <div class="container-xl">
+		<!-- Toggler for mobile -->
+		<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-menu" aria-controls="navbar-menu" aria-expanded="false" aria-label="Toggle navigation">
+		  <span class="navbar-toggler-icon"></span>
+		</button>
+		<!-- Logo + 學年學期切換 -->
+		<div class="d-flex align-items-center me-auto">
+		  <div class="navbar-brand navbar-brand-autodark d-none-navbar-horizontal pe-0 pe-md-3">
+			<a href="/index">
+			  <img src="/images/courseweb.png" alt="東海大學課程資訊網" height="28">
+			</a>
+		  </div>
+		  <button class="btn btn-outline-primary px-2 py-1" id="termSwitcher" 
+		          title="切換學年學期" style="font-size:.8rem;letter-spacing:.5px">
+			<i class="ti ti-calendar-event me-1"></i><span id="termLabel">115-1</span>
+		  </button>
+		</div>
+		<!-- Right side: search + user actions -->
+		<div class="navbar-nav flex-row order-md-last">
+		  <div class="nav-item me-2">
+			<form class="input-group input-group-sm" action="/search/" method="get">
+			  <input type="hidden" name="year" value="115">
+			  <input type="hidden" name="term" value="1">
+			  <input type="search" name="s" id="s" class="form-control" placeholder="什麼都可以搜尋" aria-label="Search" style="width:8rem">
+			  <button type="submit" class="btn btn-primary">搜尋</button>
+			</form>
+		  </div>
+		  		  <div class="nav-item">
+		  	<a class="nav-link px-1" href="/simulate" title="模擬課表"><i class="ti ti-calendar-plus"></i><span class="d-none d-md-inline ms-1">模擬課表</span><span class="badge bg-danger ms-1 d-none" id="sim-badge" style="font-size:var(--course-fs-xs);vertical-align:top">0</span></a>
+		  </div>
+		  <div class="nav-item">
+							<a class="nav-link px-1" href="/oauthlogin/" title="登入"><i class="ti ti-login"></i></a>
+					  </div>
+		  <div class="nav-item">
+			<a class="nav-link px-1" href="/lang_set/en_US" title="Switch to English">
+			  <i class="ti ti-language"></i>
+			</a>
+		  </div>
+		  <div class="nav-item d-flex align-items-center">
+			<button class="nav-link px-1" id="fontSizeToggle" title="字型大小" style="letter-spacing:-0.5px">
+			  <span style="font-size:.65rem;font-weight:700">A</span><span style="font-size:.85rem;font-weight:700">A</span>
+			</button>
+		  </div>
+		  <div class="nav-item">
+			<button class="nav-link px-2" id="themeToggle" title="切換暗色模式"><i class="ti ti-moon-stars"></i></button>
+		  </div>
+		</div>
+	  </div>
+	</header>
+
+	<!-- Second navbar row: navigation menu (collapse for mobile) -->
+	<header class="navbar navbar-expand-md d-print-none" id="nav-menu-header">
+	  <div class="container-xl">
+		<div class="collapse navbar-collapse" id="navbar-menu">
+		  <div class="navbar" style="box-shadow:none;border-bottom:none">
+			<div class="container-xl">
+			  <ul class="navbar-nav">
+				<li class="nav-item">
+				  <a class="nav-link" href="/index"><span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-home"></i></span><span class="nav-link-title">首頁</span></a>
+				</li>
+				<li class="nav-item">
+				  <a class="nav-link" href="/view-dept/115/1/"><span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-building"></i></span><span class="nav-link-title">依開課單位瀏覽</span></a>
+				</li>
+				<li class="nav-item">
+				  <a class="nav-link" href="/view-ge/115/1/"><span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-book"></i></span><span class="nav-link-title">通識課程</span></a>
+				</li>
+				<li class="nav-item dropdown">
+				  <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" role="button" aria-expanded="false">
+					<span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-language"></i></span><span class="nav-link-title">英語授課</span>
+				  </a>
+				  <ul class="dropdown-menu">
+					<li><a class="dropdown-item" href="/eng-substitute">英文替代課程</a></li>
+					<li><a class="dropdown-item" href="/eng-pro">英語授課課程</a></li>
+					<li><a class="dropdown-item" href="/view-dept/115/1/S27/">大一英文</a></li>
+					<li><a class="dropdown-item" href="/view-dept/115/1/S39">大二英文</a></li>
+					<li><a class="dropdown-item" href="/view-dept/115/1/S36">興趣選修英文</a></li>
+				  </ul>
+				</li>
+				<li class="nav-item dropdown">
+				  <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" role="button" aria-expanded="false">
+					<span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-arrows-diff"></i></span><span class="nav-link-title">跨領域課程</span>
+				  </a>
+				  <ul class="dropdown-menu">
+					<li><a class="dropdown-item" href="https://course.thu.edu.tw/view-taica/">TAICA課程專區</a></li>
+					<li><a class="dropdown-item" href="https://cross.service.thu.edu.tw/curr-b">輔系</a></li>
+					<li><a class="dropdown-item" href="https://cross.service.thu.edu.tw/curr-a">雙主修</a></li>
+					<li><a class="dropdown-item" href="https://cross.service.thu.edu.tw/curr-c">學分學程</a></li>
+				  </ul>
+				</li>
+				<li class="nav-item">
+				  <a class="nav-link" href="/apply"><span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-file-text"></i></span><span class="nav-link-title">表單申請</span></a>
+				</li>
+			  </ul>
+			</div>
+		  </div>
+		</div>
+	  </div>
+	</header>
+
+	<div class="page-wrapper">
+	  <div class="page-body">
+		<div class="container-xl" id="content">
+
+		
+
+<!-- ═══ Hero: Course Title + Key Info ═══ -->
+<div class="row mb-3">
+    <div class="col-12">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/"><i class="ti ti-home"></i> 首頁</a></li>
+            <li class="breadcrumb-item"><a href="/view-dept/115/1/110">中國文學系</a></li>
+            <li class="breadcrumb-item active" aria-current="page">0021 中文：文學思辨與敘事素養</li>
+          </ol>
+        </nav>
+    </div>
+</div>
+
+<div class="row g-3 mb-3 align-items-start" id="course-hero">
+    <!-- Left: Title + meta -->
+    <div class="col-lg-8">
+        <h2 class="mb-2" id="course-title"><i class="ti ti-school me-1"></i> 中文：文學思辨與敘事素養</h2>
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-2" data-year="115" data-term="1">
+          115學年第1學期
+                              <span class="badge bg-secondary-lt text-secondary">必修課</span>
+                    <span class="badge bg-secondary-lt text-secondary">2 學分</span>
+                  </div>
+        <div class="d-flex flex-wrap gap-2 mt-2">
+          <button id="btn-add-sim" class="btn btn-outline-primary" onclick="addToSimSchedule()">
+            <i class="ti ti-calendar-plus me-1"></i>加入模擬課表
+          </button>
+          <button id="btn-remove-sim" class="btn btn-outline-danger d-none" onclick="removeFromSimSchedule()">
+            <i class="ti ti-calendar-minus me-1"></i>移出模擬課表
+          </button>
+          <a href="#" role="button" class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#syllabusModal"><i class="ti ti-file-text me-1"></i> 授課大綱</a>
+        </div>
+    </div>
+    <!-- Right: Enrollment snapshot -->
+    <div class="col-lg-4">
+        <div class="card" id="enrollment-hero">
+          <div class="card-body py-3 px-4">
+            <div class="enrollment-row">
+              <div class="enrollment-item">
+                <span class="enrollment-label">名額</span>
+                <span class="enrollment-value">70</span>
+              </div>
+              <div class="enrollment-item">
+                <span class="enrollment-label">已選</span>
+                <span class="enrollment-value">65</span>
+              </div>
+              <div class="enrollment-item">
+                <span class="enrollment-label">餘額</span>
+                                <span class="enrollment-value">5</span>
+                              </div>
+            </div>
+                      </div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══ Quick Info Bar: Time · Teacher · Room ═══ -->
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-lg-3">
+        <div class="card h-100">
+          <div class="card-body p-3">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <span class="avatar avatar-sm rounded" style="background:var(--tblr-primary-lt);color:var(--tblr-primary)"><i class="ti ti-clock"></i></span>
+              <h6 class="card-title mb-0">上課時間</h6>
+            </div>
+            <div style="font-size:.9375rem;line-height:1.6">
+              <div><span class="badge bg-azure me-1 mb-1">三/3,4[H207]</span></div>            </div>
+          </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card h-100">
+          <div class="card-body p-3">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <span class="avatar avatar-sm rounded" style="background:var(--tblr-info-lt);color:var(--tblr-info)"><i class="ti ti-user"></i></span>
+              <h6 class="card-title mb-0">授課教師</h6>
+            </div>
+            <div style="font-size:.9375rem">
+              <a href=/view-teacher-profile/sjliu class=''>劉淑貞</a>            </div>
+                        <div class="text-muted small mt-2"><i class="ti ti-door me-1"></i>Office Hour：H510（請先預約）</div>
+                      </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card h-100">
+          <div class="card-body p-3">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <span class="avatar avatar-sm rounded" style="background:var(--tblr-success-lt);color:var(--tblr-success)"><i class="ti ti-building"></i></span>
+              <h6 class="card-title mb-0">修課班級</h6>
+            </div>
+            <div style="font-size:.9375rem">中文系1A · 1年級以上</div>
+          </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card h-100">
+          <div class="card-body p-3">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <span class="avatar avatar-sm rounded" style="background:var(--tblr-warning-lt);color:var(--tblr-warning)"><i class="ti ti-info-circle"></i></span>
+              <h6 class="card-title mb-0">課程資訊</h6>
+            </div>
+            <div style="font-size:.9375rem">
+              <div><a href="/view-dept/115/1/110">中國文學系</a></div>
+                          </div>
+          </div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══ Enrollment Analysis + Chart ═══ -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+          <div class="card-header">
+            <h5 class="card-title mb-0"><i class="ti ti-chart-line me-1"></i> 選課分析</h5>
+          </div>
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-12">
+                <div id="chart_div" style="width:100%;min-height:280px"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══ Expandable Details: Grading · Description · Objectives · References ═══ -->
+
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="accordion" id="courseDetailsAccordion">
+
+          <!-- Grading -->
+                    <div class="accordion-item">
+            <h2 class="accordion-header" id="headingGrading">
+              <button class="accordion-button" type="button" disabled>
+                <i class="ti ti-chart-bar me-2"></i> 評分方式
+              </button>
+            </h2>
+            <div id="collapseGrading" class="accordion-collapse collapse show">
+              <div class="accordion-body">
+                <div class="table-responsive">
+                <table class="table table-borderless align-middle mb-0">
+                                        <tr>
+                        <td class="fw-bold" style="width:120px;white-space:nowrap">課堂討論</td>
+                        <td style="width:80px">20</td>
+                        <td class="text-muted"></td>
+                    </tr>
+                                        <tr>
+                        <td class="fw-bold" style="width:120px;white-space:nowrap">期中考</td>
+                        <td style="width:80px">30</td>
+                        <td class="text-muted"></td>
+                    </tr>
+                                        <tr>
+                        <td class="fw-bold" style="width:120px;white-space:nowrap">期末考</td>
+                        <td style="width:80px">30</td>
+                        <td class="text-muted"></td>
+                    </tr>
+                                    </table>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Course Description -->
+          
+          <!-- Educational Objectives -->
+                    <div class="accordion-item">
+            <h2 class="accordion-header" id="headingTarget">
+              <button class="accordion-button" type="button" disabled>
+                <i class="ti ti-target me-2"></i> 教育目標
+              </button>
+            </h2>
+            <div id="collapseTarget" class="accordion-collapse collapse show">
+              <div class="accordion-body">
+                <p class="mb-0">本學期的課程以敘事文學為主要內容，從明清小說的概論開始，探討「小說」作為一種近代文體，它的古典與現代意義為何。乃至近現代小說，以魯迅、沈從文、蕭紅等人，探索民初現代小說的複雜樣貌，以及古典中國和現代西方的交匯影響。台灣近現代小說部分，則從戰後開始，閱讀白先勇、王文興、七等生等人的作品。課程並融入AI教學。同學需觀摩AI課程教學影片，搭配上課內容，繳交相關作業。</p>
+              </div>
+            </div>
+          </div>
+          
+          <!-- References -->
+                    <div class="accordion-item">
+            <h2 class="accordion-header" id="headingBook">
+              <button class="accordion-button" type="button" disabled>
+                <i class="ti ti-book me-2"></i> 參考書目
+              </button>
+            </h2>
+            <div id="collapseBook" class="accordion-collapse collapse show">
+              <div class="accordion-body">
+                <p class="mb-0">葉維廉《中國現代小說的風貌》，台北：台大出版中心，2010。<br />
+王德威《如何現代？怎樣文學？十九、二十世紀中文小說》，台北：麥田，2008。<br />
+王德威《台灣：從文學看歷史》，台北：麥田，2009。<br />
+黃錦樹《謊言或真理的技藝》，台北：麥田，2003。<br />
+周樑楷，〈影視史學：理論基礎及課程主旨的反思〉，《臺大歷史學報》第23期，臺北：臺灣大學，1999年6月。<br />
+馬克‧費侯（Marc Free0），《電影與歷史》，張淑娃譯，台北：麥田，1900。<br />
+張世倫〈遲到的新潮、未竟的運動──「台灣新電影」的現代想像〉，《今藝術》2015年五月號。<br />
+焦雄屏《台港電影中的作者與類型》，台北：遠流，1995。<br />
+白睿文《光影言語：當代華語片導演訪談錄》，台北：麥田，2007。<br />
+白睿文《煮海時光：侯孝賢的光影記憶》，台北：印刻，2014。<br />
+</p>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+    </div>
+</div>
+
+<!-- ═══ History + Related ═══ -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+          <div class="card-body d-flex flex-wrap align-items-center gap-2">
+            <i class="ti ti-history text-muted"></i>
+            <span>查詢過去本課程開課紀錄：</span>
+            <a href="/course-profile/11b73" class="btn btn-sm btn-outline-primary"><i class="ti ti-search me-1"></i> 中文：文學思辨與敘事素養 歷史開課紀錄</a>
+          </div>
+        </div>
+    </div>
+</div>
+
+
+<script type="text/javascript" src="https://www.google.com/jsapi"></script>
+<script type="text/javascript">
+    google.load("visualization", "1", {packages: ["corechart"]});
+    google.setOnLoadCallback(drawChart);
+
+    function drawChart() {
+        var data = google.visualization.arrayToDataTable([
+            ['資料日期', '選上', '餘額', '登記'],
+            ['6/12',  0, 70, 0],
+['6/16',  0, 70, 0],
+['6/17',  0, 70, 0],
+['6/18',  0, 70, 0],
+['6/19',  0, 70, 0],
+['6/20',  0, 70, 0],
+['6/21',  0, 70, 0],
+['6/22',  0, 70, 0],
+['6/23',  0, 70, 0],
+['6/24',  0, 70, 0],
+['6/25',  0, 70, 0],
+['6/26',  0, 70, 0],
+['6/27',  0, 70, 0],
+['6/28',  0, 70, 0],
+['6/29',  0, 70, 0],
+['6/30',  0, 70, 0],
+['7/1',  0, 70, 0],
+['7/2',  0, 70, 0],
+['7/3',  0, 70, 0],
+['7/4',  0, 70, 0],
+['7/5',  0, 70, 0],
+['7/6',  0, 70, 0],
+['7/7',  0, 70, 0],
+['7/8',  0, 70, 0],
+['7/9',  0, 70, 0],
+['7/10',  0, 70, 0],
+['7/11',  0, 70, 0],
+['7/12',  0, 70, 0],
+['7/13',  0, 70, 0],
+['7/14',  0, 70, 0],
+['7/15',  0, 70, 0],
+['7/16',  0, 70, 0],
+['7/17',  0, 70, 0],
+['7/18',  0, 70, 0],
+['7/19',  0, 70, 0],
+['7/20',  0, 70, 0],
+['7/21',  0, 70, 0],
+['7/22',  0, 70, 0],
+['7/23',  0, 70, 0],
+['7/24',  0, 70, 0],
+['7/25',  0, 70, 0],
+['7/26',  0, 70, 0],
+['7/27',  0, 70, 0],
+['7/28',  0, 70, 0],
+['7/29',  0, 70, 0],
+['7/30',  0, 70, 0],
+['7/31',  0, 70, 0],
+['8/1',  0, 70, 0],
+['8/2',  0, 70, 0],
+['8/3',  0, 70, 0],
+['8/4',  0, 70, 0],
+['8/5',  0, 70, 0],
+['8/6',  0, 70, 0],
+['8/7',  0, 70, 0],
+['8/8',  0, 70, 0],
+['8/9',  0, 70, 0],
+['8/10',  0, 70, 0],
+['8/11',  0, 70, 0],
+['8/12',  0, 70, 0],
+['8/13',  0, 70, 0],
+['8/14',  0, 70, 0],
+['8/15',  0, 70, 0],
+['8/16',  0, 70, 0],
+['8/17',  0, 70, 0],
+['8/18',  0, 70, 0],
+['8/19',  0, 70, 0],
+['8/20',  0, 70, 0],
+['8/21',  0, 70, 0],
+['8/22',  0, 70, 0],
+['8/23',  0, 70, 0],
+['8/24',  0, 70, 0],
+['8/25',  0, 70, 0],
+['8/26',  0, 70, 0],
+['8/27',  0, 70, 0],
+['8/28',  55, 15, 0],
+['8/29',  55, 15, 0],
+['8/30',  55, 15, 0],
+['9/7',  57, 13, 15],
+['9/8',  57, 13, 39],
+['9/10',  64, 6, 43],
+['9/11',  64, 6, 43],
+['9/14',  64, 6, 43],
+['9/15',  66, 4, 45],
+['9/16',  67, 3, 3],
+['9/17',  67, 3, 3],
+['9/18',  66, 4, 0],
+['9/19',  66, 4, 0],
+['9/20',  66, 4, 0],
+['9/21',  66, 4, 0],
+['9/22',  66, 4, 0],
+['9/23',  66, 4, 0],
+['9/24',  67, 3, 0],
+['9/25',  66, 4, 0],
+['9/26',  66, 4, 0],
+['9/27',  66, 4, 0],
+['9/28',  66, 4, 0],
+['9/29',  66, 4, 0],
+['9/30',  67, 3, 0],
+['10/1',  67, 3, 0],
+['10/2',  67, 3, 0],
+['10/3',  67, 3, 0],
+['10/4',  67, 3, 0],
+['10/5',  67, 3, 0],
+['10/6',  67, 3, 0],
+['10/7',  67, 3, 0],
+['10/8',  67, 3, 0],
+['10/9',  67, 3, 0],
+['10/10',  67, 3, 0],
+['10/11',  67, 3, 0],
+['10/12',  67, 3, 0],
+['10/13',  67, 3, 0],
+['10/14',  65, 5, 0],
+['10/15',  65, 5, 0],
+['10/16',  65, 5, 0],
+['10/17',  65, 5, 0],
+['10/18',  65, 5, 0],
+['10/19',  65, 5, 0],
+['10/20',  65, 5, 0],
+['10/21',  65, 5, 0],
+['10/22',  65, 5, 0],
+['10/23',  65, 5, 0],
+['10/24',  65, 5, 0],
+['10/25',  65, 5, 0],
+['10/26',  65, 5, 0],
+['10/27',  65, 5, 0],
+['10/28',  65, 5, 0],
+['10/29',  65, 5, 0],
+['10/30',  65, 5, 0],
+['10/31',  65, 5, 0],
+['11/1',  65, 5, 0],
+['11/2',  65, 5, 0],
+['11/3',  65, 5, 0],
+['11/4',  65, 5, 0],
+['11/6',  65, 5, 0],
+['11/7',  65, 5, 0],
+['11/8',  65, 5, 0],
+['11/9',  65, 5, 0],
+['11/10',  65, 5, 0],
+['11/11',  65, 5, 0],
+['11/12',  65, 5, 0],
+['11/13',  65, 5, 0],
+['11/14',  65, 5, 0],
+['11/15',  65, 5, 0],
+['11/16',  65, 5, 0],
+['11/17',  65, 5, 0],
+['11/18',  65, 5, 0],
+['11/20',  65, 5, 0],
+['11/21',  65, 5, 0],
+['11/22',  65, 5, 0],
+['11/23',  65, 5, 0],
+['11/24',  65, 5, 0],
+['11/26',  65, 5, 0],
+['11/27',  65, 5, 0],
+['11/28',  65, 5, 0],
+['11/29',  65, 5, 0],
+['11/30',  65, 5, 0],
+['12/1',  65, 5, 0],
+['12/2',  65, 5, 0],
+['12/3',  65, 5, 0],
+['12/4',  65, 5, 0],
+['12/5',  65, 5, 0],
+['12/6',  65, 5, 0],
+['12/7',  65, 5, 0],
+['12/8',  65, 5, 0],
+['12/9',  65, 5, 0],
+['12/10',  65, 5, 0],
+['12/11',  65, 5, 0],
+['12/12',  65, 5, 0],
+['12/13',  65, 5, 0],
+['12/14',  65, 5, 0],
+['12/17',  65, 5, 0],
+['12/18',  65, 5, 0],
+['12/19',  65, 5, 0],
+['12/20',  65, 5, 0],
+['12/21',  65, 5, 0],
+['12/22',  65, 5, 0],
+        ]);
+
+        var isDark = document.documentElement.getAttribute('data-bs-theme') === 'dark';
+        // Chart ink and series come from the theme tokens, so the chart is not an
+        // off-palette island and follows the theme the way the rest of the page does.
+        function chartTokens() {
+            var cs = getComputedStyle(document.documentElement);
+            var tok = function (name, fallback) {
+                var v = cs.getPropertyValue(name).trim();
+                return v || fallback;
+            };
+            return {
+                fg: tok('--course-ink-mute', isDark ? '#a4b8bd' : '#5b6b70'),
+                grid: tok('--course-line', isDark ? '#22454f' : '#dbe4e6'),
+                series: [
+                    tok('--course-primary', '#1d5c6b'),
+                    tok('--course-ok', '#1c7c3f'),
+                    tok('--course-warn-text', '#8a5200')
+                ]
+            };
+        }
+        var chartTheme = chartTokens();
+        var chartFg = chartTheme.fg;
+        var chartGrid = chartTheme.grid;
+        var options = {
+            title: '選課人數變化',
+            backgroundColor: 'transparent',
+            titleTextStyle: {color: chartFg},
+            chartArea: {left: 50, top: 40, width: '85%', height: '70%'},
+            legend: {position: 'bottom', textStyle: {color: chartFg}},
+            hAxis: {title: '', textStyle: {color: chartFg}, gridlines: {color: chartGrid}},
+            vAxis: {minValue: 0, textStyle: {color: chartFg}, gridlines: {color: chartGrid}, baselineColor: chartGrid},
+            colors: chartTheme.series,
+            fontSize: 12
+        };
+
+        var chart = new google.visualization.LineChart(document.getElementById('chart_div'));
+        chart.draw(data, options);
+
+        // Redraw on window resize
+        window.addEventListener('resize', function() { chart.draw(data, options); });
+        // Redraw on dark mode toggle
+        var chartObs = new MutationObserver(function() {
+            isDark = document.documentElement.getAttribute('data-bs-theme') === 'dark';
+            chartTheme = chartTokens();
+            chartFg = chartTheme.fg;
+            chartGrid = chartTheme.grid;
+            options.backgroundColor = 'transparent';
+            options.titleTextStyle.color = chartFg;
+            options.legend.textStyle.color = chartFg;
+            options.hAxis.textStyle.color = chartFg;
+            options.hAxis.gridlines.color = chartGrid;
+            options.vAxis.textStyle.color = chartFg;
+            options.vAxis.gridlines.color = chartGrid;
+            options.vAxis.baselineColor = chartGrid;
+            options.colors = chartTheme.series;
+            chart.draw(data, options);
+        });
+        chartObs.observe(document.documentElement, {attributes: true, attributeFilter: ['data-bs-theme']});
+    }
+</script>
+
+
+<!-- Syllabus Modal -->
+<div class="modal fade" id="syllabusModal" tabindex="-1" aria-labelledby="syllabusModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="syllabusModalLabel"><i class="ti ti-file-text me-1"></i> 授課大綱</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body p-0">
+        <iframe id="syllabusFrame" width="100%" style="border:0;min-height:75vh;" loading="lazy"
+                src="https://fsis.thu.edu.tw/wcjs/102/teac2_desc/outline6/print_outline.php?setyear=115&setterm=1&curr_code=0021&ss_sysid=otr"></iframe>
+      </div>
+      <div class="modal-footer">
+        <a href="http://desc.ithu.tw/115/1/0021" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="ti ti-external-link me-1"></i> 在新視窗開啟完整版</a>
+        <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">關閉</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+// Auto-resize iframe to fit content
+document.getElementById('syllabusModal').addEventListener('shown.bs.modal', function () {
+  var iframe = document.getElementById('syllabusFrame');
+  try {
+    var height = iframe.contentDocument.body.scrollHeight;
+    if (height > 100) iframe.style.height = height + 'px';
+  } catch(e) {
+    iframe.style.height = '80vh';
+  }
+});
+
+// SimSchedule button logic
+(function() {
+  var course = {
+    currcode: '0021',
+    name: "\u4e2d\u6587\uff1a\u6587\u5b78\u601d\u8fa8\u8207\u6558\u4e8b\u7d20\u990a",
+    timeroom: "\u4e09\/3,4[H207]",
+    teacher: "\u5289\u6dd1\u8c9e",
+    credits: ""  };
+
+  window.addToSimSchedule = function() {
+    var conflicts = SimSchedule.checkConflict(course);
+    if (conflicts.length > 0) {
+      var names = conflicts.map(function(c) { return c.name + '(' + c.currcode + ')'; }).join('、');
+      if (!confirm('此課程與以下課程有時間衝突：' + names + '。仍要加入嗎？')) return;
+    }
+    if (SimSchedule.add(course)) {
+      updateSimButtons();
+    }
+  };
+
+  window.removeFromSimSchedule = function() {
+    SimSchedule.remove(course.currcode);
+    updateSimButtons();
+  };
+
+  function updateSimButtons() {
+    var inSchedule = SimSchedule.has(course.currcode);
+    document.getElementById('btn-add-sim').classList.toggle('d-none', inSchedule);
+    document.getElementById('btn-remove-sim').classList.toggle('d-none', !inSchedule);
+  }
+
+  updateSimButtons();
+})();
+</script>
+        </div>
+	  </div>
+	</div>
+
+	<!-- Footer -->
+	<footer class="footer footer-transparent d-print-none">
+	  <div class="container-xl">
+		<div class="row text-center">
+		  <div class="col-lg-4 col-md-6 mb-3 text-start">
+			<h6>關於課程資訊網</h6>
+			<p class="text-muted small">課程資訊網將作為學生查詢課程資訊與搭配之助教、大班教學助理等相關資源之整合入口。</p>
+		  </div>
+		  <div class="col-lg-4 col-md-6 mb-3 text-start">
+			<h6>站內連結</h6>
+			<div class="row">
+			  <div class="col-6">
+				<ul class="list-unstyled small">
+				  <li><a href="/index" class="text-muted">首頁</a></li>
+				  <li><a href="/view-dept" class="text-muted">開課單位一覽</a></li>
+				  <li><a href="/view-ge" class="text-muted">通識課程一覽</a></li>
+				</ul>
+			  </div>
+			  <div class="col-6">
+				<ul class="list-unstyled small">
+				  <li><a href="/cross" class="text-muted">跨領域課程</a></li>
+				  <li><a href="/apply" class="text-muted">表單申請</a></li>
+				  <li><a href="/opendata" class="text-muted">開放資料</a></li>
+				  <li><a href="/view-dept-teacher" class="text-muted">教師清單</a></li>
+				</ul>
+			  </div>
+			</div>
+		  </div>
+		  <div class="col-lg-4 col-md-12 mb-3 text-start">
+			<h6>聯絡我們</h6>
+			<ul class="list-unstyled small">
+			  <li><i class="ti ti-phone"></i> (04)2359 0121 轉 22302</li>
+			  <li><i class="ti ti-mail"></i> course@thu.edu.tw</li>
+			  <li><i class="ti ti-map-pin"></i> 教務處註課組</li>
+			</ul>
+		  </div>
+		</div>
+		<div class="text-center small text-muted pt-3 border-top">
+		  <a href="http://www.thu.edu.tw" target="_blank">東海大學</a> &copy; 2015 - 2026		  &nbsp;|&nbsp; <a href="https://lis.thu.edu.tw" target="_blank">圖資處</a>
+		  &nbsp;|&nbsp; <a href="http://academic.thu.edu.tw" target="_blank">教務處</a>
+		  &nbsp;|&nbsp; 0.1764s | C 2		</div>
+	  </div>
+	</footer>
+
+  </div>
+
+<!-- Tabler JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.4.0/dist/js/tabler.min.js"></script>
+<!-- Expose Bootstrap + init data-bs-toggle elements -->
+<script>
+if (typeof tabler !== 'undefined' && tabler.bootstrap && !window.bootstrap) {
+  window.bootstrap = tabler.bootstrap;
+  // Manually init data-bs-toggle elements (auto-init missed because bootstrap wasn't on window at DOMContentLoaded)
+  document.querySelectorAll('[data-bs-toggle="collapse"]').forEach(function(el) {
+    var target = el.getAttribute('data-bs-target') || el.getAttribute('href');
+    if (target) {
+      var collapseEl = document.querySelector(target);
+      if (collapseEl) tabler.Collapse.getOrCreateInstance(collapseEl, {toggle: false});
+    }
+  });
+  document.querySelectorAll('[data-bs-toggle="dropdown"]').forEach(function(el) {
+    tabler.Dropdown.getOrCreateInstance(el);
+  });
+}
+</script>
+
+<!-- Dark mode toggle + Font size toggle -->
+<script>
+(function() {
+  var html = document.documentElement;
+
+  // === Theme toggle (cookie + localStorage) ===
+  var toggle = document.getElementById('themeToggle');
+  function setTheme(theme) {
+    html.setAttribute('data-bs-theme', theme);
+    localStorage.setItem('bs-theme', theme);
+    document.cookie = 'bs-theme=' + theme + ';path=/;max-age=31536000;SameSite=Lax';
+    updateThemeIcon();
+  }
+  function updateThemeIcon() {
+    var isDark = html.getAttribute('data-bs-theme') === 'dark';
+    toggle.innerHTML = isDark ? '<i class="ti ti-sun"></i>' : '<i class="ti ti-moon-stars"></i>';
+  }
+  // On load: sync from localStorage if no cookie (first visit after this update).
+  // Only the two valid values are accepted: any other string would be written
+  // straight into data-bs-theme and silently disable the dark theme.
+  var storedTheme = localStorage.getItem('bs-theme');
+  if (storedTheme === 'dark' || storedTheme === 'light') { setTheme(storedTheme); }
+  toggle.addEventListener('click', function() {
+    var current = html.getAttribute('data-bs-theme');
+    setTheme(current === 'dark' ? 'light' : 'dark');
+  });
+  updateThemeIcon();
+
+  // === Font size toggle ===
+  var fontToggle = document.getElementById('fontSizeToggle');
+  var FONT_LEVELS = [
+    { scale: '1',      label: '標準' },
+    { scale: '1.15',   label: '大' },
+    { scale: '1.3',    label: '特大' }
+  ];
+  var fontLevel = parseInt(localStorage.getItem('font-size-level') || '0', 10);
+
+  function applyFontSize(level, showFeedback) {
+    var cfg = FONT_LEVELS[level] || FONT_LEVELS[0];
+    // Set zoom directly on .page-body for immediate effect
+    var pb = document.querySelector('.page-body');
+    if (pb) pb.style.zoom = cfg.scale;
+    localStorage.setItem('font-size-level', level);
+    document.cookie = 'font-size-level=' + level + ';path=/;max-age=31536000;SameSite=Lax';
+    if (showFeedback && typeof Toast !== 'undefined') {
+      Toast.fire({ icon: 'info', title: '字型大小：' + cfg.label, timer: 1500 });
+    }
+  }
+
+  fontToggle.addEventListener('click', function() {
+    fontLevel = (fontLevel + 1) % FONT_LEVELS.length;
+    applyFontSize(fontLevel, true);
+  });
+
+  // Init font size (no toast on page load)
+  applyFontSize(fontLevel, false);
+})();
+</script>
+
+<script type="text/javascript" src="/js/retina.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-58450458-2"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'UA-58450458-2');
+</script>
+<script src="/js/intercooler-1.2.3.min.js" type="text/javascript"></script>
+<link href="//cdn.jsdelivr.net/npm/@sweetalert2/theme-bootstrap-4/bootstrap-4.css" rel="stylesheet">
+<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    const Toast = Swal.mixin({
+        toast: true,
+        position: 'top',
+        showConfirmButton: false,
+        timer: 10000,
+        timerProgressBar: true,
+        didOpen: (toast) => {
+            toast.addEventListener('mouseenter', Swal.stopTimer)
+            toast.addEventListener('mouseleave', Swal.resumeTimer)
+        }
+    })
+    const Modal = Swal.mixin({
+        position: 'center',
+        showConfirmButton: true,
+        timer: 10000,
+        timerProgressBar: true,
+        didOpen: (toast) => {
+            toast.addEventListener('mouseenter', Swal.stopTimer)
+            toast.addEventListener('mouseleave', Swal.resumeTimer)
+        }
+    })
+</script>
+
+
+<!-- 學年學期切換 Modal -->
+<div class="modal fade" id="termModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-sm">
+    <div class="modal-content">
+      <div class="modal-header py-2">
+        <h6 class="modal-title"><i class="ti ti-calendar-event me-1"></i>切換學年學期</h6>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body py-3" id="termModalBody">
+        <!-- 年份選擇 -->
+        <div class="mb-2 text-muted" style="font-size:.75rem">選擇學年</div>
+        <div class="d-flex flex-wrap gap-1 mb-3" id="yearPills"></div>
+        <!-- 學期選擇 -->
+        <div class="mb-2 text-muted" style="font-size:.75rem">選擇學期</div>
+        <div class="d-flex gap-2 mb-3" id="termBtns"></div>
+        <!-- 回到預設 -->
+        <div class="border-top pt-2">
+          <button class="btn btn-sm btn-link text-muted w-100" id="termResetBtn">
+            <i class="ti ti-refresh me-1"></i>回到系統預設學期
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  // System defaults (hardcoded in index.php, never changes)
+  var SYSTEM_YEAR = "115" || '114';
+  var SYSTEM_TERM = "1" || '2';
+  // Current page year/term (may come from URL or cookie)
+  var currentYear = 115;
+  var currentTerm = 1;
+  var selectedYear = currentYear;
+  var selectedTerm = currentTerm;
+  var hasCookie = document.cookie.indexOf('course_year=') >= 0;
+  var allTerms = [];
+
+  function setCookie(name, value) {
+    document.cookie = name + '=' + value + ';path=/;max-age=31536000;SameSite=Lax';
+  }
+  function deleteCookie(name) {
+    document.cookie = name + '=;path=/;max-age=0;SameSite=Lax';
+  }
+
+  function updateBadge() {
+    var label = document.getElementById('termLabel');
+    if (label) {
+      label.textContent = currentYear + '-' + currentTerm;
+    }
+    // Show subtle indicator if cookie-override differs from system default
+    var btn = document.getElementById('termSwitcher');
+    if (btn) {
+      if (hasCookie) {
+        btn.classList.remove('btn-outline-primary');
+        btn.classList.add('btn-primary');
+      } else {
+        btn.classList.remove('btn-primary');
+        btn.classList.add('btn-outline-primary');
+      }
+    }
+  }
+
+  // Fetch available terms
+  function loadTerms() {
+    fetch('/api/terms').then(function(r){ return r.json(); }).then(function(data) {
+      allTerms = data;
+      renderYearPills();
+    }).catch(function() {
+      var now = 115;
+      allTerms = [];
+      for (var y = now; y >= 105; y--) {
+        allTerms.push({year: y, term: 2, cnt: 0});
+        allTerms.push({year: y, term: 1, cnt: 0});
+      }
+      renderYearPills();
+    });
+  }
+
+  function getYears() {
+    var seen = {};
+    var years = [];
+    for (var i = 0; i < allTerms.length; i++) {
+      var y = allTerms[i].year;
+      if (!seen[y]) { seen[y] = true; years.push(y); }
+    }
+    years.sort(function(a,b){ return b - a; });
+    return years;
+  }
+
+  function termsForYear(year) {
+    var terms = [];
+    for (var i = 0; i < allTerms.length; i++) {
+      if (allTerms[i].year == year) terms.push(parseInt(allTerms[i].term, 10));
+    }
+    terms.sort();
+    return terms;
+  }
+
+  function renderYearPills() {
+    var years = getYears();
+    var container = document.getElementById('yearPills');
+    container.innerHTML = '';
+    
+    var recentCount = 6;
+    var showAll = container.dataset.showAll === 'true';
+    var displayYears = showAll ? years : years.slice(0, recentCount);
+
+    for (var i = 0; i < displayYears.length; i++) {
+      var y = displayYears[i];
+      var isActive = y == selectedYear;
+      var pill = document.createElement('button');
+      pill.className = 'btn btn-sm ' + (isActive ? 'btn-primary' : 'btn-outline-secondary');
+      pill.textContent = y;
+      pill.style.minWidth = '3.2rem';
+      pill.addEventListener('click', function(year) {
+        return function() {
+          selectedYear = year;
+          renderYearPills();
+          renderTermBtns();
+        };
+      }(y));
+      container.appendChild(pill);
+    }
+
+    if (!showAll && years.length > recentCount) {
+      var more = document.createElement('button');
+      more.className = 'btn btn-sm btn-link text-muted px-1';
+      more.innerHTML = '<i class="ti ti-dots"></i>';
+      more.title = '顯示更早年份';
+      more.addEventListener('click', function() {
+        container.dataset.showAll = 'true';
+        renderYearPills();
+      });
+      container.appendChild(more);
+    }
+
+    renderTermBtns();
+  }
+
+  function renderTermBtns() {
+    var available = termsForYear(selectedYear);
+    var container = document.getElementById('termBtns');
+    container.innerHTML = '';
+    
+    var allPossible = [1, 2];
+    for (var i = 0; i < available.length; i++) {
+      if (allPossible.indexOf(available[i]) === -1 && available[i] > 2) {
+        allPossible.push(available[i]);
+      }
+    }
+
+    for (var i = 0; i < allPossible.length; i++) {
+      var t = allPossible[i];
+      var exists = available.indexOf(t) !== -1;
+      var isActive = t == selectedTerm;
+      var btn = document.createElement('button');
+      btn.className = 'btn flex-fill ' + (isActive ? 'btn-primary' : (exists ? 'btn-outline-secondary' : 'btn-outline-secondary opacity-50'));
+      btn.textContent = '第 ' + t + ' 學期';
+      if (!exists) {
+        btn.title = '此學期尚無課程資料';
+        btn.disabled = true;
+      }
+      btn.addEventListener('click', function(term) {
+        return function() {
+          selectedTerm = term;
+          navigateToTerm();
+        };
+      }(t));
+      container.appendChild(btn);
+    }
+  }
+
+  function navigateToTerm() {
+    // Set cookie so index.php picks up the override
+    setCookie('course_year', selectedYear);
+    setCookie('course_term', selectedTerm);
+    window.location.href = '/index/' + selectedYear + '/' + selectedTerm;
+  }
+
+  function resetToDefault() {
+    deleteCookie('course_year');
+    deleteCookie('course_term');
+    window.location.href = '/index/';
+  }
+
+  // Wire up
+  document.getElementById('termSwitcher').addEventListener('click', function() {
+    selectedYear = currentYear;
+    selectedTerm = currentTerm;
+    loadTerms();
+    var ModalClass = (window.tabler && window.tabler.Modal) || (window.bootstrap && window.bootstrap.Modal);
+    if (ModalClass) {
+      var modal = new ModalClass(document.getElementById('termModal'));
+      modal.show();
+    } else {
+      document.getElementById('termModal').classList.add('show');
+      document.getElementById('termModal').style.display = 'block';
+    }
+  });
+
+  document.getElementById('termResetBtn').addEventListener('click', function() {
+    resetToDefault();
+  });
+
+  // Init badge style
+  updateBadge();
+
+  // SimSchedule badge update
+  function updateSimBadge() {
+    var badge = document.getElementById('sim-badge');
+    if (!badge) return;
+    var count = SimSchedule.count();
+    badge.textContent = count;
+    badge.classList.toggle('d-none', count === 0);
+  }
+  updateSimBadge();
+  window.addEventListener('simScheduleChange', updateSimBadge);
+  window.addEventListener('storage', function(e) { if (e.key === 'simSchedule') updateSimBadge(); });
+})();
+</script>
+</body>
+</html>
