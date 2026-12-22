@@ -1,204 +1,113 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
+/*
+ * "Timetable sheet" design system
+ * - Cool paper, pine green, one gold accent for "now" and selection, brick red for clashes
+ * - Barlow for text, Barlow Condensed for codes, times and headings, Noto Sans TC for Chinese
+ * - Colour belongs to courses: the eight slot colours appear only on timetable blocks
+ */
 
 @theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
+  --font-sans: "Barlow", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-display: "Barlow Condensed", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+
+  --radius-sm: 3px;
+  --radius-md: 5px;
+  --radius-lg: 7px;
+  --radius-xl: 10px;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-ink: var(--gold-ink);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
-
-  /* Pastel color palette */
-  --color-pastel-pink: #FFE5EC;
-  --color-pastel-purple: #E8DFFF;
-  --color-pastel-blue: #DBEAFE;
-  --color-pastel-green: #D1FAE5;
-  --color-pastel-yellow: #FEF3C7;
-  --color-pastel-orange: #FFEDD5;
-  --color-pastel-mint: #CCFBF1;
-  --color-pastel-lavender: #F3E8FF;
-  --color-pastel-peach: #FED7AA;
-  --color-pastel-rose: #FECDD3;
 }
 
 :root {
-  --radius: 1rem;
-  --background: #F5F7FA;
-  --foreground: #1F2937;
-  --card: #FFFFFF;
-  --card-foreground: #1F2937;
-  --popover: #FFFFFF;
-  --popover-foreground: #1F2937;
-  --primary: #6366F1;
-  --primary-foreground: #FFFFFF;
-  --secondary: #F3F4F6;
-  --secondary-foreground: #374151;
-  --muted: #F3F4F6;
-  --muted-foreground: #6B7280;
-  --accent: #EEF2FF;
-  --accent-foreground: #4F46E5;
-  --destructive: #EF4444;
-  --border: #E5E7EB;
-  --input: #E5E7EB;
-  --ring: #6366F1;
-  --chart-1: #6366F1;
-  --chart-2: #10B981;
-  --chart-3: #F59E0B;
-  --chart-4: #EC4899;
-  --chart-5: #8B5CF6;
-  --sidebar: #FFFFFF;
-  --sidebar-foreground: #374151;
-  --sidebar-primary: #6366F1;
-  --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #F3F4F6;
-  --sidebar-accent-foreground: #374151;
-  --sidebar-border: #E5E7EB;
-  --sidebar-ring: #6366F1;
-}
+  color-scheme: light;
+  --background: #f3f5f1;
+  --card: #ffffff;
+  --foreground: #17231d;
+  --muted: #ebefe9;
+  --muted-foreground: #56635c;
+  --secondary: #e2e8e1;
+  --primary: #1d5b43;
+  --primary-foreground: #ffffff;
+  --accent: #dcebe2;
+  --accent-foreground: #174a36;
+  --destructive: #b23a24;
+  --destructive-soft: #fae4de;
+  --gold: #e9a820;
+  --gold-soft: #fcefcb;
+  --gold-ink: #6b4a00;
+  --border: #d7ded7;
+  --input: #bfc9c1;
+  --ring: #2c7d5e;
 
-.dark {
-  --background: #111827;
-  --foreground: #F9FAFB;
-  --card: #1F2937;
-  --card-foreground: #F9FAFB;
-  --popover: #1F2937;
-  --popover-foreground: #F9FAFB;
-  --primary: #818CF8;
-  --primary-foreground: #1F2937;
-  --secondary: #374151;
-  --secondary-foreground: #F9FAFB;
-  --muted: #374151;
-  --muted-foreground: #9CA3AF;
-  --accent: #374151;
-  --accent-foreground: #A5B4FC;
-  --destructive: #EF4444;
-  --border: #374151;
-  --input: #374151;
-  --ring: #818CF8;
-  --chart-1: #818CF8;
-  --chart-2: #34D399;
-  --chart-3: #FBBF24;
-  --chart-4: #F472B6;
-  --chart-5: #A78BFA;
-  --sidebar: #1F2937;
-  --sidebar-foreground: #F9FAFB;
-  --sidebar-primary: #818CF8;
-  --sidebar-primary-foreground: #1F2937;
-  --sidebar-accent: #374151;
-  --sidebar-accent-foreground: #F9FAFB;
-  --sidebar-border: #374151;
-  --sidebar-ring: #818CF8;
+  --slot-0: #cde5d7; --slot-ink-0: #134330;
+  --slot-1: #f8dfa0; --slot-ink-1: #573e00;
+  --slot-2: #f7cdbf; --slot-ink-2: #73260f;
+  --slot-3: #c9dff1; --slot-ink-3: #133f60;
+  --slot-4: #e4d2ea; --slot-ink-4: #50275e;
+  --slot-5: #dce2ae; --slot-ink-5: #3f460a;
+  --slot-6: #f5cbd8; --slot-ink-6: #731c3d;
+  --slot-7: #bbe4e2; --slot-ink-7: #0b4546;
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
   }
   body {
-    @apply bg-background text-foreground;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    @apply bg-background text-foreground font-sans;
+  }
+  h1, h2, h3 {
+    @apply font-display font-semibold;
+    text-wrap: balance;
+  }
+  button:not(:disabled), [role="button"], select, summary, label:has(input[type="checkbox"]) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--gold-soft);
+    color: var(--gold-ink);
   }
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+@utility num {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
 }
 
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #D1D5DB;
-  border-radius: 3px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #9CA3AF;
-}
-
-/* Smooth transitions */
-* {
-  transition-property: background-color, border-color, color, fill, stroke;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 150ms;
-}
-
-/* Pastel gradient backgrounds for cards */
-.pastel-pink-gradient {
-  background: linear-gradient(135deg, #FFE5EC 0%, #FFC8DD 100%);
-}
-
-.pastel-purple-gradient {
-  background: linear-gradient(135deg, #E8DFFF 0%, #CDB4DB 100%);
-}
-
-.pastel-blue-gradient {
-  background: linear-gradient(135deg, #DBEAFE 0%, #BFDBFE 100%);
-}
-
-.pastel-green-gradient {
-  background: linear-gradient(135deg, #D1FAE5 0%, #A7F3D0 100%);
-}
-
-.pastel-yellow-gradient {
-  background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
-}
-
-.pastel-orange-gradient {
-  background: linear-gradient(135deg, #FFEDD5 0%, #FED7AA 100%);
-}
-
-.pastel-mint-gradient {
-  background: linear-gradient(135deg, #CCFBF1 0%, #99F6E4 100%);
-}
-
-.pastel-lavender-gradient {
-  background: linear-gradient(135deg, #F3E8FF 0%, #DDD6FE 100%);
-}
-
-/* Soft shadows */
-.soft-shadow {
-  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.06), 0 2px 8px -2px rgba(0, 0, 0, 0.04);
-}
-
-.soft-shadow-lg {
-  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.1), 0 4px 16px -4px rgba(0, 0, 0, 0.06);
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

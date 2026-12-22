@@ -1,27 +1,11 @@
 import apiClient from "./client";
-import type { Note, CreateNote, UpdateNote } from "@/types";
+import type { Note, NoteInput } from "@/types";
 
 export const notesApi = {
-  list: (courseId?: number): Promise<Note[]> => {
-    const params = courseId ? `?courseId=${courseId}` : "";
-    return apiClient.get<Note[]>(`/notes${params}`);
-  },
-
-  getById: (id: number): Promise<Note> => {
-    return apiClient.get<Note>(`/notes/${id}`);
-  },
-
-  create: (data: CreateNote): Promise<Note> => {
-    return apiClient.post<Note>("/notes", data);
-  },
-
-  update: (id: number, data: UpdateNote): Promise<Note> => {
-    return apiClient.put<Note>(`/notes/${id}`, data);
-  },
-
-  delete: (id: number): Promise<void> => {
-    return apiClient.delete<void>(`/notes/${id}`);
-  },
+  list: (courseId?: number) =>
+    apiClient.get<Note[]>(`/notes${courseId ? `?courseId=${courseId}` : ""}`),
+  getById: (id: number) => apiClient.get<Note>(`/notes/${id}`),
+  create: (data: NoteInput) => apiClient.post<Note>("/notes", data),
+  update: (id: number, data: NoteInput) => apiClient.put<Note>(`/notes/${id}`, data),
+  delete: (id: number) => apiClient.delete<void>(`/notes/${id}`),
 };
-
-export default notesApi;

@@ -39,9 +39,8 @@ export function SessionExpiryModal() {
   const handleExtendSession = useCallback(async () => {
     setIsExtending(true);
     try {
-      await authApi.refresh("");
-      const newExpiresAt = Date.now() + 15 * 60 * 1000;
-      setExpiresAt(newExpiresAt);
+      const { expiresIn } = await authApi.refresh();
+      setExpiresAt(Date.now() + expiresIn);
       setShowExpiryModal(false);
     } catch {
       await handleLogout();
@@ -100,15 +99,15 @@ export function SessionExpiryModal() {
     <Dialog open={showExpiryModal} onOpenChange={setShowExpiryModal}>
       <DialogContent showCloseButton={false} className="sm:max-w-md">
         <DialogHeader>
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-amber-100 dark:bg-amber-900/30">
-            <Clock className="h-7 w-7 text-amber-600 dark:text-amber-400" />
+          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-lg bg-gold-soft">
+            <Clock className="h-7 w-7 text-gold-ink" />
           </div>
           <DialogTitle className="text-center text-xl">
             Session Expiring Soon
           </DialogTitle>
           <DialogDescription className="text-center text-base">
             Your session will expire in{" "}
-            <span className="font-semibold text-amber-600 dark:text-amber-400">
+            <span className="font-semibold text-gold-ink">
               {getRemainingTime()}
             </span>
             . Would you like to extend your session?

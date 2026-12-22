@@ -24,11 +24,11 @@ export const useAuthStore = create<AuthState>()(
     (set) => ({
       user: null,
       isAuthenticated: false,
-      isLoading: false,
+      isLoading: true, // until checkAuth has run once
       error: null,
 
       login: async (email: string, password: string) => {
-        set({ isLoading: true, error: null });
+        set({ error: null });
         try {
           const response = await authApi.login({ email, password });
           // Tokens are now stored in httpOnly cookies by the server
@@ -38,15 +38,15 @@ export const useAuthStore = create<AuthState>()(
               .getState()
               .setExpiresAt(Date.now() + response.expiresIn);
           }
-          set({ user: response.user, isAuthenticated: true, isLoading: false });
+          set({ user: response.user, isAuthenticated: true });
         } catch (error) {
-          set({ error: (error as Error).message, isLoading: false });
+          set({ error: (error as Error).message });
           throw error;
         }
       },
 
       register: async (email: string, password: string, name: string) => {
-        set({ isLoading: true, error: null });
+        set({ error: null });
         try {
           const response = await authApi.register({ email, password, name });
           // Tokens are now stored in httpOnly cookies by the server
@@ -56,9 +56,9 @@ export const useAuthStore = create<AuthState>()(
               .getState()
               .setExpiresAt(Date.now() + response.expiresIn);
           }
-          set({ user: response.user, isAuthenticated: true, isLoading: false });
+          set({ user: response.user, isAuthenticated: true });
         } catch (error) {
-          set({ error: (error as Error).message, isLoading: false });
+          set({ error: (error as Error).message });
           throw error;
         }
       },
@@ -69,6 +69,7 @@ export const useAuthStore = create<AuthState>()(
         } finally {
           // Server clears httpOnly cookies
           set({ user: null, isAuthenticated: false });
+          useSessionStore.getState().clearSession();
         }
       },
 

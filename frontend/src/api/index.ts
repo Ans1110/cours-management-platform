@@ -1,8 +1,10 @@
-export { apiClient } from "./client";
+export { apiClient, ApiError, apiUrl } from "./client";
 export { authApi } from "./auth";
 export { coursesApi } from "./courses";
+export { catalogApi } from "./catalog";
 export { notesApi } from "./notes";
 export { todosApi } from "./todos";
 export { curriculumsApi } from "./curriculums";
 export { filesApi } from "./files";
 export { categoriesApi } from "./categories";
+export { pathsApi } from "./paths";

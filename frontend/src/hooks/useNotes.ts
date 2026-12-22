@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { notesApi } from "@/api";
-import type { CreateNote, UpdateNote } from "@/types";
+import type { NoteInput } from "@/types";
 
 export function useNotes(courseId?: number) {
   return useQuery({
@@ -10,49 +10,25 @@ export function useNotes(courseId?: number) {
 }
 
 export function useNote(id: number) {
-  return useQuery({
-    queryKey: ["note", id],
-    queryFn: () => notesApi.getById(id),
-    enabled: !!id,
-  });
+  return useQuery({ queryKey: ["note", id], queryFn: () => notesApi.getById(id), enabled: !!id });
 }
 
-export function useCreateNote() {
+export function useSaveNote() {
   const queryClient = useQueryClient();
-
   return useMutation({
-    mutationFn: (data: CreateNote) => notesApi.create(data),
-    onSuccess: (_, variables) => {
+    mutationFn: ({ id, data }: { id?: number; data: NoteInput }) =>
+      id ? notesApi.update(id, data) : notesApi.create(data),
+    onSuccess: (note) => {
+      queryClient.setQueryData(["note", note.id], note);
       queryClient.invalidateQueries({ queryKey: ["notes"] });
-      if (variables.courseId) {
-        queryClient.invalidateQueries({
-          queryKey: ["notes", { courseId: variables.courseId }],
-        });
-      }
-    },
-  });
-}
-
-export function useUpdateNote() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: ({ id, data }: { id: number; data: UpdateNote }) =>
-      notesApi.update(id, data),
-    onSuccess: (_, variables) => {
-      queryClient.invalidateQueries({ queryKey: ["notes"] });
-      queryClient.invalidateQueries({ queryKey: ["note", variables.id] });
     },
   });
 }
 
 export function useDeleteNote() {
   const queryClient = useQueryClient();
-
   return useMutation({
     mutationFn: (id: number) => notesApi.delete(id),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["notes"] });
-    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["notes"] }),
   });
 }

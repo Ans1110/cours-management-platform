@@ -1,117 +1,114 @@
-import { Link, Outlet, useLocation, useNavigate } from "react-router";
-import {
-  BookOpen,
-  FileText,
-  CheckSquare,
-  Layers,
-  Home,
-  LogOut,
-  Menu,
-  X,
-} from "lucide-react";
-import { useState } from "react";
+import { NavLink, Outlet, useLocation } from "react-router";
+import { BookOpen, CalendarRange, House, ListChecks, LogOut, NotebookPen, Route } from "lucide-react";
 import { useAuthStore } from "@/stores/authStore";
+import Logo from "@/components/common/Logo";
+import { cn } from "@/lib/utils";
 
 const navItems = [
-  { path: "/", icon: Home, label: "Dashboard" },
+  { path: "/", icon: House, label: "Today" },
+  { path: "/planner", icon: CalendarRange, label: "Planner" },
+  { path: "/paths", icon: Route, label: "Paths" },
   { path: "/courses", icon: BookOpen, label: "Courses" },
-  { path: "/notes", icon: FileText, label: "Notes" },
-  { path: "/todos", icon: CheckSquare, label: "Todos" },
-  { path: "/curriculums", icon: Layers, label: "Schedule" },
+  { path: "/notes", icon: NotebookPen, label: "Notes" },
+  { path: "/todos", icon: ListChecks, label: "Tasks" },
 ];
 
-export default function MainLayout() {
-  const location = useLocation();
-  const navigate = useNavigate();
-  const { user, logout } = useAuthStore();
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+function IconButton({ label, onClick, children }: { label: string; onClick: () => void; children: React.ReactNode }) {
+  return (
+    <button
+      onClick={onClick}
+      aria-label={label}
+      title={label}
+      className="flex size-9 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground"
+    >
+      {children}
+    </button>
+  );
+}
 
-  const handleLogout = async () => {
-    await logout();
-    navigate("/login");
-  };
+export default function MainLayout() {
+  const { user, logout } = useAuthStore();
+  const { pathname } = useLocation();
+  // The planner needs every pixel; other pages read better at a limited width.
+  const wide = pathname.startsWith("/planner");
 
   return (
-    <div className="min-h-screen bg-[#F5F7FA]">
-      {/* Mobile menu button */}
-      <button
-        onClick={() => setSidebarOpen(!sidebarOpen)}
-        className="lg:hidden fixed top-4 left-4 z-50 p-2.5 bg-white rounded-2xl shadow-md text-gray-600 hover:text-gray-900"
+    <div className="min-h-dvh lg:pl-52">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-card focus:px-4 focus:py-2"
       >
-        {sidebarOpen ? <X size={22} /> : <Menu size={22} />}
-      </button>
+        Skip to content
+      </a>
 
-      {/* Sidebar - Icon only style like reference */}
-      <aside
-        className={`fixed left-0 top-0 h-full w-20 bg-white/80 backdrop-blur-xl border-r border-gray-100 transform transition-transform duration-300 z-40 flex flex-col ${
-          sidebarOpen ? "translate-x-0" : "-translate-x-full"
-        } lg:translate-x-0`}
-      >
-        {/* Logo */}
-        <div className="p-4 flex items-center justify-center">
-          <div className="w-10 h-10 bg-linear-to-br from-teal-400 to-blue-600 rounded-xl flex items-center justify-center">
-            <BookOpen className="h-5 w-5 text-white" />
-          </div>
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-52 flex-col border-r bg-card lg:flex">
+        <div className="flex items-center gap-2.5 px-4 pb-6 pt-5">
+          <Logo />
+          <span className="font-display text-xl font-semibold leading-[1.05]">Course Management</span>
         </div>
-
-        {/* Navigation */}
-        <nav className="flex-1 flex flex-col items-center py-6 gap-2">
-          {navItems.map((item) => {
-            const isActive =
-              location.pathname === item.path ||
-              (item.path !== "/" && location.pathname.startsWith(item.path));
-            return (
-              <Link
-                key={item.path}
-                to={item.path}
-                onClick={() => setSidebarOpen(false)}
-                className={`relative w-12 h-12 flex items-center justify-center rounded-2xl transition-all duration-200 group ${
+        <nav aria-label="Main" className="flex-1 space-y-0.5 px-2">
+          {navItems.map((n) => (
+            <NavLink
+              key={n.path}
+              to={n.path}
+              end={n.path === "/"}
+              className={({ isActive }) =>
+                cn(
+                  "flex items-center gap-3 rounded-lg px-3 py-2.5 font-semibold transition-colors",
                   isActive
-                    ? "bg-indigo-100 text-indigo-600"
-                    : "text-gray-400 hover:text-gray-600 hover:bg-gray-100"
-                }`}
-                title={item.label}
-              >
-                <item.icon size={22} />
-                {/* Tooltip */}
-                <span className="absolute left-full ml-3 px-3 py-1.5 bg-gray-800 text-white text-sm rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all whitespace-nowrap">
-                  {item.label}
-                </span>
-              </Link>
-            );
-          })}
+                    ? "bg-primary text-primary-foreground"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                )
+              }
+            >
+              <n.icon size={19} /> {n.label}
+            </NavLink>
+          ))}
         </nav>
-
-        {/* Bottom section */}
-        <div className="pb-6 flex flex-col items-center gap-2">
-          <button
-            onClick={handleLogout}
-            className="w-12 h-12 flex items-center justify-center rounded-2xl text-gray-400 hover:text-red-500 hover:bg-red-50 transition-colors"
-            title="Logout"
-          >
-            <LogOut size={22} />
-          </button>
-          {/* User Avatar */}
-          <div className="mt-2 w-10 h-10 rounded-xl bg-linear-to-br from-orange-400 to-pink-500 flex items-center justify-center text-white font-semibold text-sm cursor-pointer hover:scale-105 transition-transform">
-            {user?.name?.charAt(0).toUpperCase() || "U"}
+        <div className="border-t p-3">
+          <p className="truncate px-1 font-semibold">{user?.name}</p>
+          <p className="truncate px-1 text-sm text-muted-foreground">{user?.email}</p>
+          <div className="mt-2">
+            <IconButton label="Log out" onClick={logout}>
+              <LogOut size={18} />
+            </IconButton>
           </div>
         </div>
       </aside>
 
-      {/* Overlay for mobile */}
-      {sidebarOpen && (
-        <div
-          className="fixed inset-0 bg-black/20 backdrop-blur-sm z-30 lg:hidden"
-          onClick={() => setSidebarOpen(false)}
-        />
-      )}
+      <header className="flex items-center justify-between border-b bg-card px-4 py-2 lg:hidden">
+        <NavLink to="/" className="flex items-center gap-2 font-display text-lg font-semibold">
+          <Logo className="size-7" /> Course Management
+        </NavLink>
+        <IconButton label="Log out" onClick={logout}>
+          <LogOut size={18} />
+        </IconButton>
+      </header>
 
-      {/* Main content */}
-      <main className="lg:ml-20 min-h-screen">
-        <div className="max-w-7xl mx-auto p-6 lg:p-8">
-          <Outlet />
-        </div>
+      <main id="main" className={cn("mx-auto px-4 pb-24 pt-6 lg:px-8 lg:pb-10 lg:pt-8", !wide && "max-w-6xl")}>
+        <Outlet />
       </main>
+
+      <nav
+        aria-label="Main"
+        className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-6 border-t bg-card pb-[env(safe-area-inset-bottom)] lg:hidden"
+      >
+        {navItems.map((n) => (
+          <NavLink
+            key={n.path}
+            to={n.path}
+            end={n.path === "/"}
+            className={({ isActive }) =>
+              cn(
+                "flex flex-col items-center gap-0.5 py-2 text-xs font-semibold",
+                isActive ? "text-primary" : "text-muted-foreground"
+              )
+            }
+          >
+            <n.icon size={21} /> {n.label}
+          </NavLink>
+        ))}
+      </nav>
     </div>
   );
 }

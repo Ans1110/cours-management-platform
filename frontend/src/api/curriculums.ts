@@ -1,47 +1,20 @@
 import apiClient from "./client";
-import type { Curriculum, CreateCurriculum, UpdateCurriculum } from "@/types";
+import type { Curriculum, CurriculumInput, Plan } from "@/types";
+
+const path = (id: number) => `/curriculums/${id}`;
 
 export const curriculumsApi = {
-  list: (): Promise<Curriculum[]> => {
-    return apiClient.get<Curriculum[]>("/curriculums");
-  },
-
-  getById: (id: number): Promise<Curriculum> => {
-    return apiClient.get<Curriculum>(`/curriculums/${id}`);
-  },
-
-  create: (data: CreateCurriculum): Promise<Curriculum> => {
-    return apiClient.post<Curriculum>("/curriculums", data);
-  },
-
-  update: (id: number, data: UpdateCurriculum): Promise<Curriculum> => {
-    return apiClient.put<Curriculum>(`/curriculums/${id}`, data);
-  },
-
-  delete: (id: number): Promise<void> => {
-    return apiClient.delete<void>(`/curriculums/${id}`);
-  },
-
-  addCourse: (curriculumId: number, courseId: number): Promise<void> => {
-    return apiClient.post<void>(
-      `/curriculums/${curriculumId}/courses/${courseId}`
-    );
-  },
-
-  removeCourse: (curriculumId: number, courseId: number): Promise<void> => {
-    return apiClient.delete<void>(
-      `/curriculums/${curriculumId}/courses/${courseId}`
-    );
-  },
-
-  reorderCourses: (
-    curriculumId: number,
-    courseIds: number[]
-  ): Promise<void> => {
-    return apiClient.put<void>(`/curriculums/${curriculumId}/courses/order`, {
-      courseIds,
-    });
-  },
+  list: () => apiClient.get<Curriculum[]>("/curriculums"),
+  getById: (id: number) => apiClient.get<Plan>(path(id)),
+  create: (data: CurriculumInput) => apiClient.post<Plan>("/curriculums", data),
+  update: (id: number, data: CurriculumInput) => apiClient.put<Plan>(path(id), data),
+  delete: (id: number) => apiClient.delete<void>(path(id)),
+  duplicate: (id: number) => apiClient.post<Plan>(`${path(id)}/duplicate`),
+  /** Fails with a 409 ApiError listing the clashing courses unless `force` is set. */
+  addCatalogCourse: (id: number, catalogId: number, force = false) =>
+    apiClient.post<Plan>(`${path(id)}/catalog`, { catalogId, force }),
+  addCourse: (id: number, courseId: number) =>
+    apiClient.post<Plan>(`${path(id)}/courses/${courseId}`),
+  removeCourse: (id: number, courseId: number) =>
+    apiClient.delete<Plan>(`${path(id)}/courses/${courseId}`),
 };
-
-export default curriculumsApi;

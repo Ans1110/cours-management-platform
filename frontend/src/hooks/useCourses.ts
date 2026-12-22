@@ -1,12 +1,9 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { coursesApi } from "@/api";
-import type { CreateCourse, UpdateCourse } from "@/types";
+import type { CourseInput, Meeting } from "@/types";
 
 export function useCourses() {
-  return useQuery({
-    queryKey: ["courses"],
-    queryFn: coursesApi.list,
-  });
+  return useQuery({ queryKey: ["courses"], queryFn: coursesApi.list });
 }
 
 export function useCourse(id: number) {
@@ -17,50 +14,46 @@ export function useCourse(id: number) {
   });
 }
 
-export function useCreateCourse() {
+/** Courses appear in lists, detail pages and plans, so every change refreshes all three. */
+function useCourseMutation<V, R>(mutationFn: (v: V) => Promise<R>) {
   const queryClient = useQueryClient();
-
   return useMutation({
-    mutationFn: (data: CreateCourse) => coursesApi.create(data),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["courses"] });
-    },
+    mutationFn,
+    onSuccess: () =>
+      Promise.all(
+        ["courses", "course", "curriculum"].map((key) =>
+          queryClient.invalidateQueries({ queryKey: [key] })
+        )
+      ),
   });
 }
 
-export function useUpdateCourse() {
-  const queryClient = useQueryClient();
+export const useCreateCourse = () =>
+  useCourseMutation((data: CourseInput) => coursesApi.create(data));
 
-  return useMutation({
-    mutationFn: ({ id, data }: { id: number; data: UpdateCourse }) =>
-      coursesApi.update(id, data),
-    onSuccess: (_, variables) => {
-      queryClient.invalidateQueries({ queryKey: ["courses"] });
-      queryClient.invalidateQueries({ queryKey: ["course", variables.id] });
-    },
-  });
-}
+export const useUpdateCourse = () =>
+  useCourseMutation(({ id, data }: { id: number; data: CourseInput }) => coursesApi.update(id, data));
+
+export const useSetCourseDates = () =>
+  useCourseMutation(
+    ({ id, ...dates }: { id: number; startDate: string; endDate: string; wholeTerm: boolean }) =>
+      coursesApi.setDates(id, dates)
+  );
+
+export const useSetMeetings = () =>
+  useCourseMutation(({ id, meetings }: { id: number; meetings: Meeting[] }) =>
+    coursesApi.setMeetings(id, meetings)
+  );
 
 export function useDeleteCourse() {
   const queryClient = useQueryClient();
-
   return useMutation({
     mutationFn: (id: number) => coursesApi.delete(id),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["courses"] });
-    },
-  });
-}
-
-export function useUpdateCourseProgress() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: ({ id, progress }: { id: number; progress: number }) =>
-      coursesApi.updateProgress(id, progress),
-    onSuccess: (_, variables) => {
-      queryClient.invalidateQueries({ queryKey: ["courses"] });
-      queryClient.invalidateQueries({ queryKey: ["course", variables.id] });
+    onSuccess: (_, id) => {
+      queryClient.removeQueries({ queryKey: ["course", id] });
+      for (const key of ["courses", "curriculum", "notes", "todos"]) {
+        queryClient.invalidateQueries({ queryKey: [key] });
+      }
     },
   });
 }

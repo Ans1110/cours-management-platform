@@ -1,10 +1,33 @@
+import { useSessionStore } from "@/stores/sessionStore";
+
 const API_BASE_URL = `${
   import.meta.env.VITE_API_BASE_URL || window.location.origin
 }/api/v1`;
 
+/** A failed request. `data` is the response body, e.g. the clashing courses of a 409. */
+export class ApiError extends Error {
+  constructor(
+    message: string,
+    public status: number,
+    public data: Record<string, unknown> = {}
+  ) {
+    super(message);
+  }
+}
+
+async function toError(response: Response, fallback: string) {
+  const data = await response.json().catch(() => ({}));
+  return new ApiError(data.message || fallback, response.status, data);
+}
+
+/** Absolute URL of an API path, for links and redirects. */
+export const apiUrl = (path: string) => `${API_BASE_URL}${path}`;
+
 interface RequestOptions extends Omit<RequestInit, "body"> {
   body?: unknown;
+  /** Do not redirect to the login page when the session is gone. */
   skipAuth?: boolean;
+  isRetry?: boolean;
 }
 
 class ApiClient {
@@ -20,7 +43,7 @@ class ApiClient {
     endpoint: string,
     options: RequestOptions = {}
   ): Promise<T> {
-    const { body, headers = {}, skipAuth = false, ...rest } = options;
+    const { body, headers = {}, skipAuth = false, isRetry = false, ...rest } = options;
 
     const requestHeaders: HeadersInit = {
       "Content-Type": "application/json",
@@ -34,23 +57,17 @@ class ApiClient {
       body: body ? JSON.stringify(body) : undefined,
     });
 
-    if (response.status === 401 && !skipAuth) {
+    if (response.status === 401) {
       // Try to refresh token (with mutex to prevent race conditions)
-      const refreshed = await this.tryRefreshToken();
-      if (refreshed) {
-        // Retry the request
-        return this.request(endpoint, options);
+      if (!isRetry && (await this.tryRefreshToken())) {
+        return this.request(endpoint, { ...options, isRetry: true });
       }
-      // Redirect to login
-      window.location.href = "/login";
-      throw new Error("Unauthorized");
+      if (!skipAuth) window.location.href = "/login";
+      throw new ApiError("Please sign in again", 401);
     }
 
     if (!response.ok) {
-      const error = await response
-        .json()
-        .catch(() => ({ message: "Request failed" }));
-      throw new Error(error.message || "Request failed");
+      throw await toError(response, "Request failed");
     }
 
     if (response.status === 204) {
@@ -85,7 +102,10 @@ class ApiClient {
         credentials: "include", // Send refresh token cookie
       });
 
-      return response.ok;
+      if (!response.ok) return false;
+      const { expiresIn } = await response.json();
+      useSessionStore.getState().setExpiresAt(Date.now() + expiresIn);
+      return true;
     } catch {
       return false;
     }
@@ -99,7 +119,11 @@ class ApiClient {
     return this.request<T>(endpoint, { method: "POST", body, skipAuth });
   }
 
-  async postFormData<T>(endpoint: string, formData: FormData): Promise<T> {
+  async postFormData<T>(
+    endpoint: string,
+    formData: FormData,
+    isRetry = false
+  ): Promise<T> {
     const response = await fetch(`${this.baseUrl}${endpoint}`, {
       method: "POST",
       credentials: "include",
@@ -107,20 +131,15 @@ class ApiClient {
     });
 
     if (response.status === 401) {
-      const refreshed = await this.tryRefreshToken();
-      if (refreshed) {
-        // Retry the request
-        return this.postFormData(endpoint, formData);
+      if (!isRetry && (await this.tryRefreshToken())) {
+        return this.postFormData(endpoint, formData, true);
       }
       window.location.href = "/login";
-      throw new Error("Unauthorized");
+      throw new ApiError("Please sign in again", 401);
     }
 
     if (!response.ok) {
-      const error = await response
-        .json()
-        .catch(() => ({ message: "Upload failed" }));
-      throw new Error(error.message || "Upload failed");
+      throw await toError(response, "Upload failed");
     }
 
     return response.json();
