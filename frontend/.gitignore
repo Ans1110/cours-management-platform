@@ -1,87 +1,19 @@
-# Frontend - React/Vite/TypeScript .gitignore
+# Rules for OS files, editors, secrets, logs and build output are in ../.gitignore
 
 # -------------------- Dependencies --------------------
 node_modules/
-.pnp
-.pnp.js
-.yarn/install-state.gz
 
-# -------------------- Build Output --------------------
-dist/
-dist-ssr/
-build/
-out/
-.output/
-
-# -------------------- Vite --------------------
-*.local
+# -------------------- Vite and TypeScript --------------------
 .vite/
-
-# -------------------- TypeScript --------------------
+*.local
 *.tsbuildinfo
-tsconfig.tsbuildinfo
 
-# -------------------- Testing --------------------
+# -------------------- Caches --------------------
+.cache/
+.eslintcache
+
+# -------------------- Tests and reports --------------------
 coverage/
-.nyc_output/
 test-results/
 playwright-report/
-playwright/.cache/
-
-# -------------------- Logs --------------------
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-bun-debug.log*
-.pnpm-debug.log*
-
-# -------------------- Environment --------------------
-.env
-.env.local
-.env.*.local
-.env.development.local
-.env.test.local
-.env.production.local
-
-# -------------------- Editor --------------------
-.vscode/*
-!.vscode/extensions.json
-!.vscode/settings.json
-.idea/
-
-# -------------------- OS --------------------
-.DS_Store
-Thumbs.db
-
-# -------------------- Cache --------------------
-.cache/
-.parcel-cache/
-.turbo/
-.eslintcache
-.stylelintcache
-*.cache
-
-# -------------------- Storybook --------------------
-storybook-static/
-
-# -------------------- Next.js (if migrating) --------------------
-.next/
-out/
-
-# -------------------- Misc --------------------
-*.local
-*.orig
-*.bak
-
-# -------------------- Generated Files --------------------
-src/routeTree.gen.ts
-*.generated.ts
-
-# -------------------- Bundle Analysis --------------------
 stats.html
-bundle-stats.json
-
-# -------------------- Debug --------------------
-.debug/
-debug.log
